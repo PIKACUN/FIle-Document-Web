@@ -5,3 +5,4 @@ instance/*
 venv/
 .env
 .DS_Store
+cadangan-sebelum-otp/

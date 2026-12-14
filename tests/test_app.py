@@ -1,12 +1,11 @@
 """Test otomatis. Jalankan dari folder project: python -m unittest discover -s tests -v
 
-Tidak ada permintaan yang keluar ke internet: Groq dan WhatsApp diganti tiruan.
+Tidak ada permintaan yang keluar ke internet: penyedia AI diganti tiruan.
 """
-import hashlib
-import hmac
 import io
 import json
 import os
+import re
 import sys
 import tempfile
 import unittest
@@ -22,9 +21,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import app as web  # noqa: E402
 
 LONG_TEXT = "Pasal 1: Sewa sebesar Rp2.000.000 per bulan. Pasal 2: Denda keterlambatan 2% per hari dari nilai sewa."
-WA_ENV = {"WHATSAPP_TOKEN": "t", "WHATSAPP_PHONE_NUMBER_ID": "123", "WHATSAPP_VERIFY_TOKEN": "cocok",
-          "WHATSAPP_APP_SECRET": "rahasia", "WHATSAPP_NUMBER": "+62 811-000"}
-
 
 class Base(unittest.TestCase):
     counter = 0
@@ -34,21 +30,58 @@ class Base(unittest.TestCase):
         self.email = "user%d@test.test" % Base.counter
         self.client = web.app.test_client()
         self.csrf = self.client.get("/api/me").get_json()["csrf"]
-        patcher = mock.patch.object(web.urllib.request, "urlopen", side_effect=AssertionError("tidak boleh ke internet"))
+        self.sent = []
+        outer = self
+
+        class Reply:
+            status = 201
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *_):
+                return False
+
+        def fake_urlopen(req, timeout=None):
+            # Hanya pengiriman email Brevo yang ditiru; permintaan lain ke internet tetap dilarang.
+            if getattr(req, "full_url", "") != "https://api.brevo.com/v3/smtp/email":
+                raise AssertionError("tidak boleh ke internet")
+            outer.sent.append(json.loads(req.data.decode()))
+            return Reply()
+
+        patcher = mock.patch.object(web.urllib.request, "urlopen", side_effect=fake_urlopen)
         patcher.start()
         self.addCleanup(patcher.stop)
-        key = mock.patch.object(web, "groq_api_key", return_value="")
+        env = mock.patch.dict(os.environ, {"BREVO_API_KEY": "k", "EMAIL_FROM": "dari@test.test"})
+        env.start()
+        self.addCleanup(env.stop)
+        ip_limit = mock.patch.object(web, "OTP_MAX_SENDS_PER_IP", 10 ** 6)
+        ip_limit.start()
+        self.addCleanup(ip_limit.stop)
+        # Jangan membaca kunci AI asli di folder instance/ saat test.
+        key = mock.patch.object(web, "ai_api_key", return_value="")
         self.key = key.start()
         self.addCleanup(key.stop)
 
     def post(self, path, payload=None, client=None, csrf=None):
         return (client or self.client).post(path, json=payload or {}, headers={"X-CSRF-Token": csrf or self.csrf})
 
-    def register(self):
-        response = self.post("/api/register", {"email": self.email, "password": "password-uji-1"})
+    def otp(self, email=None):
+        email = email or self.email
+        mail = [m for m in self.sent if m["to"][0]["email"] == email][-1]
+        return re.search(r"Kode: (\d{6})", mail["textContent"]).group(1)
+
+    def register(self, email=None, password="password-uji-1", client=None, csrf=None):
+        """Daftar lalu verifikasi OTP dari email tiruan. Mengembalikan data login."""
+        email = email or self.email
+        response = self.post("/api/register", {"email": email, "password": password}, client, csrf)
         self.assertEqual(response.status_code, 201)
-        data = response.get_json()
-        self.csrf = data["csrf"]
+        self.assertTrue(response.get_json()["verify_required"])
+        verified = self.post("/api/verify-email", {"email": email, "code": self.otp(email)}, client, csrf)
+        self.assertEqual(verified.status_code, 200)
+        data = verified.get_json()
+        if client is None:
+            self.csrf = data["csrf"]
         return data
 
     def upload(self, name, raw, mode=None):
@@ -83,7 +116,7 @@ class SecurityTests(Base):
         doc = self.post("/api/documents", {"name": "a.txt", "text": LONG_TEXT}).get_json()
         other = web.app.test_client()
         token = other.get("/api/me").get_json()["csrf"]
-        token = self.post("/api/register", {"email": "lain" + self.email, "password": "password-uji-2"}, other, token).get_json()["csrf"]
+        token = self.register("lain" + self.email, "password-uji-2", other, token)["csrf"]
         response = other.delete("/api/documents/%d" % doc["id"], headers={"X-CSRF-Token": token})
         self.assertEqual(other.get("/api/workspace").get_json()["documents"], [])
         self.assertIn(doc["id"], [d["id"] for d in self.client.get("/api/workspace").get_json()["documents"]], response.status_code)
@@ -95,20 +128,30 @@ class SecurityTests(Base):
 
 
 class RecoveryTests(Base):
-    def test_recovery_code_resets_password_once(self):
-        code = self.register()["recovery_code"]
+    def test_password_reset_with_email_otp(self):
+        self.register()
         fresh = web.app.test_client()
         token = fresh.get("/api/me").get_json()["csrf"]
-        wrong = self.post("/api/recover", {"email": self.email, "code": "SALAH", "new_password": "password-baru-1"}, fresh, token)
-        self.assertEqual(wrong.status_code, 401)
-        done = self.post("/api/recover", {"email": self.email, "code": code.lower(), "new_password": "password-baru-1"}, fresh, token)
+        self.assertEqual(self.post("/api/password/forgot", {"email": self.email}, fresh, token).status_code, 200)
+        wrong = self.post("/api/password/verify", {"email": self.email, "code": "000000" if self.otp() != "000000" else "111111"}, fresh, token)
+        self.assertEqual(wrong.status_code, 400)
+        verified = self.post("/api/password/verify", {"email": self.email, "code": self.otp()}, fresh, token)
+        self.assertEqual(verified.status_code, 200)
+        reset_token = verified.get_json()["reset_token"]
+        done = self.post("/api/password/reset", {"reset_token": reset_token, "new_password": "password-baru-1",
+            "confirmation": "password-baru-1"}, fresh, token)
         self.assertEqual(done.status_code, 200)
-        self.assertNotEqual(done.get_json()["recovery_code"], code)
+        again = self.post("/api/password/reset", {"reset_token": reset_token, "new_password": "password-baru-2",
+            "confirmation": "password-baru-2"}, fresh, token)
+        self.assertEqual(again.status_code, 400)
         other = web.app.test_client()
         token = other.get("/api/me").get_json()["csrf"]
-        again = self.post("/api/recover", {"email": self.email, "code": code, "new_password": "password-baru-2"}, other, token)
-        self.assertEqual(again.status_code, 401)
+        self.assertEqual(self.post("/api/login", {"email": self.email, "password": "password-uji-1"}, other, token).status_code, 401)
         self.assertEqual(self.post("/api/login", {"email": self.email, "password": "password-baru-1"}, other, token).status_code, 200)
+
+    def test_old_recovery_endpoints_are_gone(self):
+        self.assertEqual(self.post("/api/recover", {"email": self.email, "code": "X", "new_password": "password-baru-1"}).status_code, 404)
+        self.assertEqual(self.post("/api/recovery-code", {"password": "x"}).status_code, 404)
 
 
 class ExtractTests(Base):
@@ -136,34 +179,34 @@ class ExtractTests(Base):
 
     def test_photo_without_ai_key_uses_server_reader(self):
         self.register()
-        with mock.patch.object(web, "local_ocr_text", return_value=LONG_TEXT), mock.patch.object(web, "groq_completion") as groq:
+        with mock.patch.object(web, "local_ocr_text", return_value=LONG_TEXT), mock.patch.object(web, "ai_completion") as groq:
             self.assertEqual(self.upload("a.png", self.picture()).get_json()["text"], LONG_TEXT)
         groq.assert_not_called()
 
     def test_declining_ai_never_contacts_groq(self):
         self.register()
         self.key.return_value = "kunci"
-        with mock.patch.object(web, "local_ocr_text", return_value=LONG_TEXT), mock.patch.object(web, "groq_completion") as groq:
+        with mock.patch.object(web, "local_ocr_text", return_value=LONG_TEXT), mock.patch.object(web, "ai_completion") as groq:
             self.assertEqual(self.upload("a.png", self.picture(), mode="local").status_code, 200)
         groq.assert_not_called()
 
     def test_blocked_ai_falls_back_to_server_reader(self):
         self.register()
         self.key.return_value = "kunci"
-        with mock.patch.object(web, "groq_completion", side_effect=RuntimeError("Akses Groq ditolak.")), mock.patch.object(web, "local_ocr_text", return_value=LONG_TEXT):
+        with mock.patch.object(web, "ai_completion", side_effect=RuntimeError("Akses Groq ditolak.")), mock.patch.object(web, "local_ocr_text", return_value=LONG_TEXT):
             self.assertEqual(self.upload("a.png", self.picture(), mode="ai").get_json()["text"], LONG_TEXT)
 
     def test_blocked_ai_without_fallback_shows_reason(self):
         self.register()
         self.key.return_value = "kunci"
-        with mock.patch.object(web, "groq_completion", side_effect=RuntimeError("Akses Groq ditolak.")), mock.patch.object(web, "local_ocr_text", side_effect=OSError("x")):
+        with mock.patch.object(web, "ai_completion", side_effect=RuntimeError("Akses Groq ditolak.")), mock.patch.object(web, "local_ocr_text", side_effect=OSError("x")):
             response = self.upload("a.png", self.picture(), mode="ai")
         self.assertEqual((response.status_code, response.get_json()["error"]), (503, "Akses Groq ditolak."))
 
     def test_photo_needs_consent_before_leaving_server(self):
         self.register()
         self.key.return_value = "kunci"
-        with mock.patch.object(web, "groq_completion") as groq:
+        with mock.patch.object(web, "ai_completion") as groq:
             response = self.upload("a.png", self.picture())
         self.assertEqual(response.status_code, 428)
         self.assertTrue(response.get_json()["needs_consent"])
@@ -172,7 +215,7 @@ class ExtractTests(Base):
     def test_photo_is_read_with_consent(self):
         self.register()
         self.key.return_value = "kunci"
-        with mock.patch.object(web, "groq_completion", return_value="<think>x</think>" + LONG_TEXT) as groq:
+        with mock.patch.object(web, "ai_completion", return_value="<think>x</think>" + LONG_TEXT) as groq:
             response = self.upload("a.png", self.picture(), mode="ai")
         self.assertEqual(response.get_json()["text"], LONG_TEXT)
         content = groq.call_args[0][1]
@@ -183,7 +226,7 @@ class ExtractTests(Base):
         self.key.return_value = "kunci"
         raw = self.blank_pdf()
         self.assertEqual(self.upload("scan.pdf", raw).status_code, 428)
-        with mock.patch.object(web, "groq_completion", return_value=LONG_TEXT):
+        with mock.patch.object(web, "ai_completion", return_value=LONG_TEXT):
             response = self.upload("scan.pdf", raw, mode="ai")
         self.assertEqual(response.get_json()["text"], LONG_TEXT)
 
@@ -198,54 +241,32 @@ class ExtractTests(Base):
 
 
 class EmailVerificationTests(Base):
-    def setUp(self):
-        super().setUp()
-        env = mock.patch.dict(os.environ, {"BREVO_API_KEY": "k", "EMAIL_FROM": "dari@test.test", "PUBLIC_URL": "https://contoh.test"})
-        env.start()
-        self.addCleanup(env.stop)
-        self.sent = []
-        outer = self
-
-        class Reply:
-            status = 201
-
-            def __enter__(self):
-                return self
-
-            def __exit__(self, *_):
-                return False
-
-        def fake_urlopen(req, timeout=None):
-            outer.assertEqual(req.full_url, "https://api.brevo.com/v3/smtp/email")
-            outer.sent.append(json.loads(req.data.decode()))
-            return Reply()
-        web.urllib.request.urlopen.side_effect = fake_urlopen
-
     def signup(self, email=None):
         return self.post("/api/register", {"email": email or self.email, "password": "password-uji-1"})
-
-    def link_path(self):
-        return self.sent[-1]["textContent"].split("https://contoh.test")[1]
 
     def test_login_blocked_until_confirmed(self):
         data = self.signup().get_json()
         self.assertTrue(data["verify_required"])
-        self.assertEqual(self.client.get("/api/whatsapp/status").status_code, 401)
         self.assertEqual(self.post("/api/login", {"email": self.email, "password": "password-uji-1"}).status_code, 403)
-        response = self.client.get(self.link_path())
-        self.assertEqual(response.headers["Location"], "/?verified=1")
-        self.assertEqual(self.post("/api/login", {"email": self.email, "password": "password-uji-1"}).status_code, 200)
+        self.assertEqual(self.post("/api/verify-email", {"email": self.email, "code": self.otp()}).status_code, 200)
+        fresh = web.app.test_client()
+        token = fresh.get("/api/me").get_json()["csrf"]
+        self.assertEqual(self.post("/api/login", {"email": self.email, "password": "password-uji-1"}, fresh, token).status_code, 200)
 
-    def test_link_is_single_use(self):
+    def test_code_is_single_use(self):
         self.signup()
-        path = self.link_path()
-        self.client.get(path)
-        self.assertEqual(self.client.get(path).headers["Location"], "/?verified=0")
+        code = self.otp()
+        fresh = web.app.test_client()
+        token = fresh.get("/api/me").get_json()["csrf"]
+        self.assertEqual(self.post("/api/verify-email", {"email": self.email, "code": code}, fresh, token).status_code, 200)
+        other = web.app.test_client()
+        token = other.get("/api/me").get_json()["csrf"]
+        self.assertEqual(self.post("/api/verify-email", {"email": self.email, "code": code}, other, token).status_code, 409)
 
-    def test_recovery_cannot_skip_confirmation(self):
-        code = self.signup().get_json()["recovery_code"]
-        response = self.post("/api/recover", {"email": self.email, "code": code, "new_password": "password-baru-1"})
-        self.assertEqual(response.status_code, 403)
+    def test_no_email_service_means_no_signup(self):
+        with mock.patch.dict(os.environ, {"BREVO_API_KEY": "", "EMAIL_FROM": ""}):
+            self.assertEqual(self.signup().status_code, 503)
+        self.assertEqual(self.post("/api/login", {"email": self.email, "password": "password-uji-1"}).status_code, 401)
 
     def test_owner_email_gets_role_only_after_confirmation(self):
         email = web.OWNER_EMAIL
@@ -253,108 +274,12 @@ class EmailVerificationTests(Base):
         web.init_db()
         role = lambda: web.connect_db().execute("SELECT role FROM users WHERE email=?", (email,)).fetchone()["role"]
         self.assertEqual(role(), "user")
-        self.client.get(self.link_path())
+        self.post("/api/verify-email", {"email": email, "code": self.otp(email)})
         self.assertEqual(role(), "owner")
 
     def test_resend_reveals_nothing_about_accounts(self):
-        self.assertEqual(self.post("/api/verify/resend", {"email": "tidakada@test.test"}).status_code, 200)
+        self.assertEqual(self.post("/api/verify-email/resend", {"email": "tidakada@test.test"}).status_code, 200)
         self.assertEqual(self.sent, [])
-
-
-class WhatsAppTests(Base):
-    def setUp(self):
-        super().setUp()
-        env = mock.patch.dict(os.environ, WA_ENV)
-        env.start()
-        self.addCleanup(env.stop)
-        reply = mock.patch.object(web, "whatsapp_reply")
-        self.reply = reply.start()
-        self.addCleanup(reply.stop)
-        self.phone = "6281%07d" % Base.counter
-
-    def hook(self, messages, secret="rahasia"):
-        raw = json.dumps({"entry": [{"changes": [{"value": {"messages": messages}}]}]}).encode()
-        signature = "sha256=" + hmac.new(secret.encode(), raw, hashlib.sha256).hexdigest()
-        return self.client.post("/webhook/whatsapp", data=raw, headers={"X-Hub-Signature-256": signature, "Content-Type": "application/json"})
-
-    def text(self, body, message_id):
-        return {"from": self.phone, "id": "%s-%s" % (self.phone, message_id), "type": "text", "text": {"body": body}}
-
-    def link(self):
-        self.register()
-        data = self.post("/api/whatsapp/link", {"consent": True}).get_json()
-        self.hook([self.text("HUBUNGKAN " + data["code"], "link")])
-        return data
-
-    def test_not_configured_has_no_qr(self):
-        self.register()
-        with mock.patch.dict(os.environ, {"WHATSAPP_TOKEN": ""}):
-            self.assertFalse(self.client.get("/api/whatsapp/status").get_json()["configured"])
-            self.assertEqual(self.post("/api/whatsapp/link", {"consent": True}).status_code, 503)
-
-    def test_webhook_verification(self):
-        ok = self.client.get("/webhook/whatsapp?hub.mode=subscribe&hub.verify_token=cocok&hub.challenge=42")
-        self.assertEqual((ok.status_code, ok.get_data(as_text=True)), (200, "42"))
-        self.assertEqual(self.client.get("/webhook/whatsapp?hub.mode=subscribe&hub.verify_token=salah&hub.challenge=42").status_code, 403)
-
-    def test_bad_signature_is_rejected(self):
-        self.assertEqual(self.hook([self.text("halo", "x")], secret="palsu").status_code, 403)
-        self.reply.assert_not_called()
-
-    def test_link_needs_consent(self):
-        self.register()
-        self.assertEqual(self.post("/api/whatsapp/link", {}).status_code, 400)
-
-    def test_qr_points_to_real_chat_link(self):
-        self.register()
-        data = self.post("/api/whatsapp/link", {"consent": True}).get_json()
-        self.assertEqual(data["url"], "https://wa.me/62811000?text=HUBUNGKAN%20" + data["code"])
-        self.assertTrue(data["qr"].startswith("data:image/svg+xml"))
-
-    def test_qr_flow_links_number(self):
-        self.link()
-        status = self.client.get("/api/whatsapp/status").get_json()
-        self.assertTrue(status["linked"])
-        self.assertNotIn(self.phone, status["phone"])
-        self.assertIn("terhubung", self.reply.call_args[0][1])
-
-    def test_code_works_once(self):
-        data = self.link()
-        self.reply.reset_mock()
-        self.phone = "62899%06d" % Base.counter
-        self.hook([self.text("HUBUNGKAN " + data["code"], "again")])
-        self.assertIn("tidak berlaku", self.reply.call_args[0][1])
-
-    def test_duplicate_delivery_processed_once(self):
-        self.link()
-        self.reply.reset_mock()
-        message = self.text("halo", "dup")
-        self.hook([message])
-        self.hook([message])
-        self.assertEqual(self.reply.call_count, 1)
-
-    def test_unlinked_number_gets_instructions(self):
-        self.hook([self.text("halo", "asing")])
-        self.assertIn("belum terhubung", self.reply.call_args[0][1])
-
-    def test_document_saved_for_linked_user_and_question_answered(self):
-        self.link()
-        self.key.return_value = "kunci"
-        with mock.patch.object(web, "whatsapp_download", return_value=LONG_TEXT.encode()), mock.patch.object(web, "groq_completion", return_value="Ringkasan singkat."):
-            self.hook([{"from": self.phone, "id": self.phone + "-doc", "type": "document",
-                        "document": {"id": "m1", "filename": "sewa.txt", "mime_type": "text/plain"}}])
-        workspace = self.client.get("/api/workspace").get_json()
-        self.assertEqual([d["name"] for d in workspace["documents"]], ["sewa.txt"])
-        self.assertIn("Ringkasan singkat.", self.reply.call_args[0][1])
-        answer = json.dumps({"answer": "Dendanya 2% per hari.", "quote": "Denda keterlambatan 2%"})
-        with mock.patch.object(web, "groq_completion", return_value=answer):
-            self.hook([self.text("Berapa dendanya?", "q")])
-        self.assertIn("2% per hari", self.reply.call_args[0][1])
-
-    def test_media_token_only_sent_to_meta_hosts(self):
-        with mock.patch.object(web, "whatsapp_api", return_value={"url": "https://penyerang.example/x", "file_size": 5}):
-            with self.assertRaises(web.ExtractError):
-                web.whatsapp_download("m1")
 
 
 if __name__ == "__main__":
