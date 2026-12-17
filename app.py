@@ -22,6 +22,8 @@ from flask import Flask, g, jsonify, redirect, request, send_file, session
 from werkzeug.utils import secure_filename
 from werkzeug.security import check_password_hash, generate_password_hash
 
+import i18n_en
+
 BASE_DIR = Path(__file__).resolve().parent
 INSTANCE_DIR = BASE_DIR / "instance"
 INSTANCE_DIR.mkdir(exist_ok=True)
@@ -171,6 +173,35 @@ def init_db():
             user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
             expires_at REAL NOT NULL
         )""")
+
+
+def req_lang():
+    """Bahasa yang dipilih pengguna di situs: "en" atau "id" (bawaan)."""
+    try:
+        value = request.headers.get("X-Lang", "") or str((request.get_json(silent=True) or {}).get("lang", ""))
+    except Exception:
+        value = ""
+    return "en" if value.strip().lower().startswith("en") else "id"
+
+
+EN_OUTPUT = ("Write every text value of your reply in clear, simple English, even though the document and these "
+    "instructions are in Indonesian. Keep exact quotes from the document unchanged in their original language.")
+
+
+@app.after_request
+def translate_json_messages(response):
+    """Pesan error dan info dari server ikut bahasa situs."""
+    if response.mimetype == "application/json" and request.path.startswith("/api/") and req_lang() == "en":
+        try:
+            data = response.get_json(silent=True)
+        except Exception:
+            data = None
+        if isinstance(data, dict) and any(k in data for k in ("error", "message")):
+            for key in ("error", "message"):
+                if isinstance(data.get(key), str):
+                    data[key] = i18n_en.translate(data[key])
+            response.set_data(json.dumps(data, ensure_ascii=False))
+    return response
 
 
 @app.after_request
@@ -944,13 +975,36 @@ def analyze_document_with_ai(doc_id):
     if not doc:
         return error("Dokumen tidak ditemukan.", 404)
     force_refresh = (request.get_json(silent=True) or {}).get("force") is True
-    if doc["analysis"] and not force_refresh:
-        cached_analysis = json.loads(doc["analysis"])
+    lang = req_lang()
+    previous = None
+    if doc["analysis"]:
+        try:
+            previous = json.loads(doc["analysis"])
+        except (ValueError, TypeError):
+            previous = None
+    if previous and previous.get("lang", "id") != lang:
+        # Hasil dalam bahasa lain disimpan sebagai cadangan, jadi berganti bahasa tidak selalu memakai kuota AI.
+        alternate = previous.get("alt") if isinstance(previous.get("alt"), dict) else None
+        stored = dict(previous)
+        stored.pop("alt", None)
+        if alternate and alternate.get("lang") == lang:
+            alternate = dict(alternate)
+            alternate["alt"] = stored
+            g.db.execute("UPDATE documents SET analysis=? WHERE id=? AND user_id=?",
+                (json.dumps(alternate, ensure_ascii=False), doc_id, user_id))
+            g.db.commit()
+            previous = alternate
+        else:
+            previous = {"alt": stored}
+    if previous and previous.get("version") and not force_refresh:
+        cached_analysis = previous
         search_time = cached_analysis.get("legal_search_generated_at", 0)
         # Peraturan bisa berubah: rujukan hukum dicari ulang setelah 90 hari.
         search_is_current = not cached_analysis.get("legal_search") or (search_time and time.time() - search_time < 90 * 24 * 60 * 60)
         if cached_analysis.get("version") == 4 and search_is_current:
-            return jsonify(analysis=sanitize_legal(cached_analysis), cached=True)
+            shown = dict(cached_analysis)
+            shown.pop("alt", None)
+            return jsonify(analysis=sanitize_legal(shown), cached=True)
     if ai_quota_exceeded(user_id):
         return error(AI_LIMIT_MESSAGE, 429)
     count_ai_use(user_id)
@@ -969,6 +1023,8 @@ def analyze_document_with_ai(doc_id):
         "\"risks\":[{\"quote\":string,\"reason\":string,\"source_sentence\":integer}],"
         "\"review_priority\":integer 0-100,\"questions\":[string]. source_sentence adalah nomor [S#]."
     )
+    if lang == "en":
+        system_text += " " + EN_OUTPUT
     prompt = f"Teks dokumen berikut hanya bagian awal sampai sekitar 32 ribu karakter. Jika tidak cukup untuk menilai satu bagian, katakan demikian.\n{source}"
     try:
         result = model_json(groq_completion(system_text, prompt))
@@ -987,7 +1043,7 @@ def analyze_document_with_ai(doc_id):
             if index < 0 or index >= len(sentences) or (quote and quote.casefold() not in sentences[index].casefold()):
                 index = next((i for i, sentence in enumerate(sentences) if quote and quote.casefold() in sentence.casefold()), -1)
             if quote and reason and index >= 0:
-                risks.append((quote + " — Kemungkinan hal yang perlu dicermati: " + reason)[:900])
+                risks.append((quote + (" — Possible point to look at: " if lang == "en" else " — Kemungkinan hal yang perlu dicermati: ") + reason)[:900])
                 indices.append(index)
         try:
             score = max(0, min(100, int(result.get("review_priority", result.get("risk_score", 0)))))
@@ -1015,6 +1071,8 @@ def analyze_document_with_ai(doc_id):
                 "berbahaya. Jika tidak menemukan sumber primer resmi yang relevan, nyatakan dengan jelas. Jangan "
                 "menebak nomor pasal atau URL. Jangan menyebut pihak, alamat, nilai, atau fakta pribadi dokumen."
             )
+            if lang == "en":
+                legal_system += " " + EN_OUTPUT
             legal_prompt = (
                 "Telusuri sumber hukum resmi Indonesia yang masih berlaku dan relevan dengan topik umum berikut. "
                 "Jangan menelusuri nama pihak atau isi spesifik dokumen.\n" + "\n".join("- " + topic for topic in topics)
@@ -1052,10 +1110,19 @@ def analyze_document_with_ai(doc_id):
             "risk": risks, "hi": indices, "score": score if contract else 0,
             "legal_search": legal_search, "legal_search_error": legal_search_error,
             "legal_search_generated_at": time.time() if legal_search else 0,
-            "tanya": [str(x).strip()[:300] for x in result.get("questions", [])[:5] if str(x).strip()], "ai": True}
+            "tanya": [str(x).strip()[:300] for x in result.get("questions", [])[:5] if str(x).strip()], "ai": True,
+            "lang": lang}
+        if previous and isinstance(previous.get("alt"), dict) and previous["alt"].get("lang", "id") != lang:
+            analysis["alt"] = previous["alt"]
+        elif previous and previous.get("version") and previous.get("lang", "id") != lang:
+            old = dict(previous)
+            old.pop("alt", None)
+            analysis["alt"] = old
         g.db.execute("UPDATE documents SET analysis=? WHERE id=? AND user_id=?", (json.dumps(analysis, ensure_ascii=False), doc_id, user_id))
         g.db.commit()
-        return jsonify(analysis=analysis, cached=False)
+        shown = dict(analysis)
+        shown.pop("alt", None)
+        return jsonify(analysis=shown, cached=False)
     except RuntimeError as exc:
         return error(str(exc), 503)
     except (ValueError, TypeError, AttributeError):
@@ -1067,7 +1134,7 @@ SMALL_TALK_RE = re.compile(
     r"thanks?( you)?|thx|mantap|sip+|oke+ ?(makasih|terima kasih)?)[\s!.?,~]*", re.I)
 
 
-def answer_question(doc, question, history=None):
+def answer_question(doc, question, history=None, lang="id"):
     sentences = document_sentences(doc["text"])
     if not sentences:
         raise RuntimeError("Teks dokumen belum terbaca. Unggah ulang dokumen dengan teks yang jelas.")
@@ -1130,6 +1197,9 @@ def answer_question(doc, question, history=None):
         "\"dokumen\" (jawaban dari isi dokumen), \"campuran\" (isi dokumen ditambah penjelasan umum), \"umum\" "
         "(pengetahuan umum atau obrolan), atau \"tidak_cukup\" (dokumen tidak memuat informasi yang diminta)."
     )
+    if lang == "en":
+        system_text += (" The user has chosen English on the website: write the answer field in English even if "
+            "the question or the document is in Indonesian. The quote field must stay an exact copy from the document.")
     prompt = (
         f"Riwayat percakapan terbaru (maksimal 20 pesan; pesan saat ini melanjutkan riwayat ini):\n{json.dumps(history or [], ensure_ascii=False)}\n\n"
         f"Pertanyaan pengguna: {question}\n"
@@ -1183,7 +1253,7 @@ def ask_document_with_ai(doc_id):
     if ai_quota_exceeded(user_id):
         return error(AI_LIMIT_MESSAGE, 429)
     try:
-        answer, index, basis = answer_question(doc, question, history)
+        answer, index, basis = answer_question(doc, question, history, req_lang())
     except RuntimeError as exc:
         return error(str(exc), 503)
     count_ai_use(user_id)
@@ -1281,12 +1351,12 @@ def export_document_pdf(doc_id):
     if not analysis:
         analysis = basic_summary(doc["text"])
     try:
-        pdf_bytes = build_analysis_pdf(doc["name"], doc["text"], analysis, doc["skipped_pages"] or 0)
+        pdf_bytes = build_analysis_pdf(doc["name"], doc["text"], analysis, doc["skipped_pages"] or 0, req_lang())
     except ImportError:
         return error("Komponen pembuat PDF belum terpasang di server.", 503)
     base = re.sub(r"[\\/:*?\"<>|\x00-\x1f]", "", Path(doc["name"]).stem).strip()[:80] or "dokumen"
     return send_file(io.BytesIO(pdf_bytes), mimetype="application/pdf", as_attachment=True,
-        download_name="Analisis - " + base + ".pdf")
+        download_name=("Analysis - " if req_lang() == "en" else "Analisis - ") + base + ".pdf")
 
 
 _PDF_FONTS = None
@@ -1323,7 +1393,8 @@ def pdf_fonts():
     return _PDF_FONTS
 
 
-def build_analysis_pdf(name, text, analysis, skipped_pages=0):
+def build_analysis_pdf(name, text, analysis, skipped_pages=0, lang="id"):
+    EN_PDF = lang == "en"
     from reportlab.lib import colors
     from reportlab.lib.pagesizes import A4
     from reportlab.lib.styles import ParagraphStyle
@@ -1347,49 +1418,51 @@ def build_analysis_pdf(name, text, analysis, skipped_pages=0):
         backColor=colors.HexColor("#fff6c2"), spaceBefore=2, spaceAfter=6)
 
     sentences = document_sentences(text)
-    story = [Paragraph("Hasil analisis dokumen", title),
-        Paragraph("<b>Nama dokumen:</b> " + safe(name), base),
-        Paragraph("Dibuat " + datetime.now().strftime("%d-%m-%Y %H:%M") + " oleh Penjelas Dokumen. "
-            + ("Analisis dibantu AI." if analysis.get("ai") else "Ringkasan dasar otomatis tanpa AI."), small)]
+    story = [Paragraph((EN_PDF and "Document analysis result" or "Hasil analisis dokumen"), title),
+        Paragraph((EN_PDF and "<b>Document name:</b> " or "<b>Nama dokumen:</b> ") + safe(name), base),
+        Paragraph((EN_PDF and "Created " or "Dibuat ") + datetime.now().strftime("%d-%m-%Y %H:%M") + (EN_PDF and " by Penjelas Dokumen. " or " oleh Penjelas Dokumen. ")
+            + ((EN_PDF and "AI-assisted analysis." or "Analisis dibantu AI.") if analysis.get("ai") else (EN_PDF and "Basic automatic summary without AI." or "Ringkasan dasar otomatis tanpa AI.")), small)]
     if skipped_pages:
-        story.append(Paragraph("Catatan: hanya {} halaman pertama yang dibaca; {} halaman lainnya tidak diproses.".format(
+        story.append(Paragraph((EN_PDF and "Note: only the first {} pages were read; the other {} pages were not processed." or "Catatan: hanya {} halaman pertama yang dibaca; {} halaman lainnya tidak diproses.").format(
             MAX_OCR_PAGES, skipped_pages), small))
 
     def bullets(items):
         return ListFlowable([ListItem(Paragraph(safe(item), base), leftIndent=12) for item in items],
             bulletType="bullet", start="•", leftIndent=12, bulletFontName=regular)
 
-    story += [Paragraph("Ringkasan", heading), Paragraph(safe(analysis.get("ring") or "Ringkasan belum tersedia."), base)]
+    story += [Paragraph((EN_PDF and "Summary" or "Ringkasan"), heading), Paragraph(safe(analysis.get("ring") or (EN_PDF and "No summary yet." or "Ringkasan belum tersedia.")), base)]
     if analysis.get("kind") == "kontrak":
         score = analysis.get("score", 0)
-        level = "Rendah" if score < 34 else "Sedang" if score < 67 else "Tinggi"
-        story.append(Paragraph("Prioritas tinjauan awal: {}/100 ({})".format(score, level), small))
+        level = (EN_PDF and "Low" or "Rendah") if score < 34 else (EN_PDF and "Medium" or "Sedang") if score < 67 else (EN_PDF and "High" or "Tinggi")
+        story.append(Paragraph((EN_PDF and "Initial review priority: {}/100 ({})" or "Prioritas tinjauan awal: {}/100 ({})").format(score, level), small))
     points = [p for p in analysis.get("poin", []) if str(p).strip()]
-    story += [Paragraph("Poin penting", heading), bullets(points) if points else Paragraph("Tidak ditemukan.", base)]
+    story += [Paragraph((EN_PDF and "Key points" or "Poin penting"), heading), bullets(points) if points else Paragraph((EN_PDF and "None found." or "Tidak ditemukan."), base)]
 
-    story.append(Paragraph(safe(analysis.get("lbl") or "Hal yang perlu diperhatikan"), heading))
+    story.append(Paragraph(safe((i18n_en.translate(analysis.get("lbl")) if EN_PDF else analysis.get("lbl")) or (EN_PDF and "Things to note" or "Hal yang perlu diperhatikan")), heading))
     risks = analysis.get("risk", []) or []
     indices = analysis.get("hi", []) or []
     if risks:
         for k, item in enumerate(risks):
             item = str(item)
             quote_text, _, reason = item.partition(" — Kemungkinan hal yang perlu dicermati: ")
+            if not reason:
+                quote_text, _, reason = item.partition(" — Possible point to look at: ")
             index = indices[k] if k < len(indices) else -1
             source_sentence = sentences[index] if isinstance(index, int) and 0 <= index < len(sentences) else quote_text
             if reason:
                 story.append(Paragraph("<b>{}.</b> {}".format(k + 1, safe(reason)), base))
-                story.append(Paragraph("Kutipan dokumen: “" + safe(source_sentence) + "”", quote_style))
+                story.append(Paragraph((EN_PDF and "Document quote: “" or "Kutipan dokumen: “") + safe(source_sentence) + "”", quote_style))
             else:
-                story.append(Paragraph("<b>{}.</b> Kutipan dokumen: “{}”".format(k + 1, safe(source_sentence)), quote_style))
+                story.append(Paragraph((EN_PDF and "<b>{}.</b> Document quote: “{}”" or "<b>{}.</b> Kutipan dokumen: “{}”").format(k + 1, safe(source_sentence)), quote_style))
     else:
-        story.append(Paragraph("Tidak ditemukan.", base))
+        story.append(Paragraph((EN_PDF and "None found." or "Tidak ditemukan."), base))
 
     questions = [q for q in analysis.get("tanya", []) if str(q).strip()]
     if questions:
-        story += [Paragraph("Perlu ditanyakan", heading), bullets(questions)]
+        story += [Paragraph((EN_PDF and "Questions to ask" or "Perlu ditanyakan"), heading), bullets(questions)]
 
     if analysis.get("kind") == "kontrak":
-        story.append(Paragraph("Rujukan hukum resmi", heading))
+        story.append(Paragraph((EN_PDF and "Official legal references" or "Rujukan hukum resmi"), heading))
         legal = analysis.get("legal_search") or {}
         sources = official_sources(legal.get("sources")) if legal else []
         if legal and sources:
@@ -1400,12 +1473,13 @@ def build_analysis_pdf(name, text, analysis, skipped_pages=0):
                     i + 1, quoteattr(source["url"]), safe(source.get("title") or source.get("domain")),
                     safe(source.get("domain", ""))), base))
         else:
-            story.append(Paragraph(safe(analysis.get("legal_search_error") or
-                "Rujukan hukum resmi belum tersedia. AI tidak menebak nomor pasal atau judul peraturan."), base))
+            story.append(Paragraph(safe((i18n_en.translate(analysis.get("legal_search_error")) if EN_PDF else analysis.get("legal_search_error")) or
+                (EN_PDF and "Official legal references are not available yet. The AI does not guess article numbers or regulation titles." or "Rujukan hukum resmi belum tersedia. AI tidak menebak nomor pasal atau judul peraturan.")), base))
 
     story += [Spacer(1, 14), Paragraph(
-        "Catatan: hasil ini adalah penapisan awal otomatis, bukan kesimpulan atau nasihat hukum. Periksa kembali "
-        "kutipan dan sumber resmi; untuk keputusan penting, konsultasikan dengan ahlinya.", small)]
+        ("Note: this is an automatic first screening, not a legal conclusion or legal advice. Check the quotes and "
+        "official sources again; for important decisions, consult an expert.") if EN_PDF else ("Catatan: hasil ini adalah penapisan awal otomatis, bukan kesimpulan atau nasihat hukum. Periksa kembali "
+        "kutipan dan sumber resmi; untuk keputusan penting, konsultasikan dengan ahlinya."), small)]
 
     buffer = io.BytesIO()
 
@@ -1414,11 +1488,11 @@ def build_analysis_pdf(name, text, analysis, skipped_pages=0):
         canvas.setFont(regular, 8)
         canvas.setFillColor(colors.HexColor("#4f4f4b"))
         canvas.drawString(18 * mm, 10 * mm, "Penjelas Dokumen")
-        canvas.drawRightString(A4[0] - 18 * mm, 10 * mm, "Halaman {}".format(document.page))
+        canvas.drawRightString(A4[0] - 18 * mm, 10 * mm, (EN_PDF and "Page {}" or "Halaman {}").format(document.page))
         canvas.restoreState()
 
     SimpleDocTemplate(buffer, pagesize=A4, leftMargin=18 * mm, rightMargin=18 * mm, topMargin=18 * mm,
-        bottomMargin=18 * mm, title="Analisis " + str(name)[:120], author="Penjelas Dokumen").build(
+        bottomMargin=18 * mm, title=(EN_PDF and "Analysis " or "Analisis ") + str(name)[:120], author="Penjelas Dokumen").build(
         story, onFirstPage=footer, onLaterPages=footer)
     return buffer.getvalue()
 
@@ -1527,6 +1601,21 @@ def send_email(to_email, subject, html, text):
 
 def send_otp_email(email, code, purpose):
     minutes = OTP_TTL_SECONDS // 60
+    if req_lang() == "en":
+        if purpose == "verify":
+            subject = "Penjelas Dokumen verification code"
+            intro = "Use this code to activate your Penjelas Dokumen account."
+            outro = "Ignore this email if you did not sign up."
+        else:
+            subject = "Penjelas Dokumen password recovery code"
+            intro = "Use this code to create a new password for your Penjelas Dokumen account."
+            outro = "Ignore this email if you did not ask to recover your password. Your password has not changed."
+        html = ('<p>' + intro + '</p><p style="font-size:28px;font-weight:700;letter-spacing:6px;font-family:monospace">'
+            + code + '</p><p>The code is valid for ' + str(minutes) + ' minutes and can be used only once. '
+            'Never share this code with anyone.</p><p>' + outro + '</p>')
+        text = (intro + "\n\nCode: " + code + "\n\nThe code is valid for " + str(minutes)
+            + " minutes and can be used only once. Never share this code with anyone.\n\n" + outro)
+        return send_email(email, subject, html, text)
     if purpose == "verify":
         subject = "Kode verifikasi Penjelas Dokumen"
         intro = "Gunakan kode berikut untuk mengaktifkan akun Penjelas Dokumen."

@@ -508,3 +508,24 @@ class UserFacingTextTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class EnglishLanguageTests(BaseCase):
+    def test_error_messages_follow_english_header(self):
+        self.create_verified_user("en@example.com")
+        response = self.client.post("/api/login", json={"email": "en@example.com", "password": "salahsalah1"},
+            headers={"X-CSRF-Token": self.csrf, "X-Lang": "en"})
+        self.assertEqual(response.status_code, 401)
+        error = response.get_json()["error"]
+        self.assertNotIn("sandi", error.lower())
+
+    def test_error_messages_stay_indonesian_by_default(self):
+        self.create_verified_user("id@example.com")
+        response = self.post("/api/login", {"email": "id@example.com", "password": "salahsalah1"})
+        self.assertEqual(response.status_code, 401)
+        self.assertIn("sandi", response.get_json()["error"].lower())
+
+    def test_translate_patterns(self):
+        import i18n_en
+        self.assertEqual(i18n_en.translate("Klausul yang perlu ditinjau"), "Clauses to review")
+        self.assertTrue(i18n_en.translate("Tunggu 5 detik sebelum meminta kode baru.").startswith("Wait 5"))

@@ -12,7 +12,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23141414'/%3E%3Cpath d='M12 6h13l-5 20H7z' fill='%23ff5fa2'/%3E%3C/svg%3E">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Work+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
 <style>
 /* ============================================================
    Penjelas Dokumen — minimal, bersih, penuh gerak
@@ -23,8 +23,8 @@
   --bg:#fafaf7;--sheet:#ffffff;--step:#f2f1ec;--ink:#111111;--mut:#6a6a64;--line:#e8e7e1;--line2:#cfcec7;
   --marker:var(--yellow);--on-marker:#111111;--danger:#d23a2a;--ok:#16924f;--warn:#c48212;
   --field:#0f0f0e;--field-ink:#f7f7f3;--field-mut:#a3a39d;
-  --display:"Anton","Arial Narrow",Impact,sans-serif;
-  --sans:"Work Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --display:"Bricolage Grotesque","Inter",system-ui,sans-serif;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
   --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
   --ease-out:cubic-bezier(.22,1,.36,1);--ease-expo:cubic-bezier(.16,1,.3,1);--ease-in-out:cubic-bezier(.76,0,.24,1);--spring:cubic-bezier(.34,1.56,.64,1);
   --t-press:140ms;--t-hover:220ms;--t-ui:260ms;--t-reveal:900ms;--stagger:70ms;
@@ -55,8 +55,8 @@ body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:400 17p
 ::selection{background:var(--yellow);color:#111}
 button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
-h1,h2,h3{margin:0;font-weight:400;line-height:1}
-h1,h2,h3,.big-h,.page-t,.big,.acc-b,.deal-words,.steps h3,.pushed,.wordmark,.finale-dark,.statement{font-family:var(--display);font-weight:400;letter-spacing:.008em;text-transform:uppercase}
+h1,h2,h3{margin:0;font-weight:800;line-height:1}
+h1,h2,h3,.big-h,.page-t,.big,.acc-b,.deal-words,.steps h3,.pushed,.wordmark,.finale-dark,.statement{font-family:var(--display);font-weight:800;letter-spacing:-.04em;text-transform:none}
 h2{font-size:26px;margin-bottom:14px}
 p{margin:0}
 a{color:inherit}
@@ -90,7 +90,7 @@ header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 7
 header.scrolled{border-bottom-color:var(--line)}
 header.hide{transform:translateY(-105%)}
 .bar{padding:12px var(--gut);display:flex;align-items:center;gap:8px;position:relative}
-.logo{display:flex;align-items:center;gap:10px;white-space:nowrap;background:none;border:0;padding:0;font:400 21px/1 var(--display);letter-spacing:.02em;text-transform:uppercase;color:var(--ink)}
+.logo{display:flex;align-items:center;gap:10px;white-space:nowrap;background:none;border:0;padding:0;font:800 21px/1 var(--display);letter-spacing:.02em;text-transform:none;color:var(--ink)}
 .mark{position:relative;width:24px;height:24px;border-radius:8px;background:var(--yellow);overflow:hidden;transition:transform 700ms var(--spring),border-radius 400ms ease}
 .mark:after{content:"";position:absolute;inset:0;background:var(--pink);clip-path:polygon(42% 18%,86% 18%,58% 82%,14% 82%);transition:transform 700ms var(--spring)}
 .logo:hover .mark{transform:rotate(-12deg) scale(1.12);border-radius:50%}
@@ -107,7 +107,7 @@ header.hide{transform:translateY(-105%)}
 
 main.app{max-width:1320px;margin:0 auto;padding:30px var(--gut) 72px}
 footer{padding:28px var(--gut) 34px;color:var(--mut);font-size:14px;display:flex;justify-content:space-between;align-items:center;gap:12px 24px;flex-wrap:wrap;background:var(--step)}
-.foot-b b{color:var(--ink);font-family:var(--display);font-weight:400;font-size:18px;text-transform:uppercase;letter-spacing:.01em}
+.foot-b b{color:var(--ink);font-family:var(--display);font-weight:400;font-size:18px;text-transform:none;letter-spacing:.01em}
 .foot-n{display:flex;flex-wrap:wrap;gap:6px 20px}
 .footlink{position:relative;border:0;background:none;color:var(--ink);padding:4px 0;cursor:pointer}
 .footlink:after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--yellow);transform:scaleX(0);transform-origin:right;transition:transform .35s var(--ease-out)}
@@ -142,7 +142,7 @@ body.auth-page footer{display:none}
 .hero-bg i:nth-child(1){width:44vw;height:44vw;background:var(--yellow);top:-14vw;right:-10vw}
 .hero-bg i:nth-child(2){width:26vw;height:26vw;background:var(--pink);opacity:.22;bottom:-8vw;left:28vw}
 .hero h1{font-size:clamp(50px,8.2vw,150px);line-height:.9;margin-bottom:clamp(28px,4vw,60px)}
-.ln{display:block;overflow:clip;overflow-clip-margin:.1em;padding-bottom:.04em}
+.ln{display:block;overflow:clip;overflow-clip-margin:.2em;padding-bottom:.04em}
 .ln>span{display:block;white-space:nowrap}
 .hl{display:inline-block;color:#111;padding:0 .08em;border-radius:.05em;background:linear-gradient(var(--yellow),var(--yellow)) no-repeat 0 56%/100% 90%}
 .hero-g{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,4vw,64px);align-items:end}
@@ -174,7 +174,7 @@ body.auth-page footer{display:none}
 .rb-a{background:var(--yellow);color:#111;rotate:-3deg;translate:0 -78%;z-index:1}
 .rb-b{background:var(--ink);color:var(--bg);rotate:2.2deg;translate:0 -6%}
 .mq{display:flex;width:max-content;gap:var(--gap,48px)}
-.mq span{display:inline-flex;align-items:center;gap:var(--gap,48px);font:400 clamp(28px,3.2vw,50px)/1 var(--display);text-transform:uppercase;white-space:nowrap}
+.mq span{display:inline-flex;align-items:center;gap:var(--gap,48px);font:800 clamp(28px,3.2vw,50px)/1 var(--display);text-transform:none;white-space:nowrap}
 .mq span:after{content:"";width:.34em;height:.34em;border-radius:50%;background:currentColor}
 .mq span:nth-child(even){color:transparent;-webkit-text-stroke:1.4px #111}
 .rb-b .mq span:nth-child(even){-webkit-text-stroke-color:var(--bg)}
@@ -202,7 +202,7 @@ body.auth-page footer{display:none}
 .types.is-pinned{height:100svh;padding-block:clamp(40px,6vh,80px);display:flex;flex-direction:column;justify-content:center}
 .types.is-pinned .types-track{overflow:visible;width:max-content;padding-bottom:0}
 .tcard{flex:none;scroll-snap-align:start;width:min(80vw,520px);height:clamp(360px,56svh,560px);background:var(--c);color:#111;border-radius:var(--r);padding:clamp(20px,2.2vw,30px);display:flex;flex-direction:column;justify-content:space-between;gap:20px;will-change:transform}
-.tcard-k{font:400 clamp(60px,7vw,118px)/.9 var(--display);text-transform:uppercase}
+.tcard-k{font:800 clamp(60px,7vw,118px)/.9 var(--display);text-transform:none}
 .tcard-doc{background:#fff;color:#111;border-radius:var(--r-sm);padding:18px 20px;font:400 17px/1.6 var(--serif)}
 .tcard-doc b{display:block;font:600 14px/1.3 var(--sans);color:#6a6a64;margin-bottom:8px}
 .tcard .mk{--on-marker:#111}
@@ -312,7 +312,7 @@ body.auth-page footer{display:none}
 .fin-c h2{font-size:clamp(56px,10vw,180px);line-height:.92;margin-bottom:16px}
 .fin-c>p{font-size:20px;margin-bottom:28px;max-width:28em}
 .fin .btn{--bf:var(--pink)}
-.fin .wordmark{font:400 11.4vw/.86 var(--display);text-transform:uppercase;white-space:nowrap;overflow:clip;overflow-clip-margin:.04em;padding-inline:var(--gut);margin:clamp(40px,6vw,96px) 0 0}
+.fin .wordmark{font:800 11.4vw/.86 var(--display);text-transform:none;white-space:nowrap;overflow:clip;overflow-clip-margin:.04em;padding-inline:var(--gut);margin:clamp(40px,6vw,96px) 0 0}
 .wordmark i{display:inline-block;font-style:normal;white-space:pre}
 
 /* ---------- Masuk dan daftar ---------- */
@@ -323,7 +323,7 @@ body.auth-page footer{display:none}
 .auth-a{position:relative;isolation:isolate;overflow:clip;margin:0 clamp(8px,1vw,14px) clamp(8px,1vw,14px) 0;border-radius:var(--panel);background:var(--yellow);color:#111;--ink:#111;padding:clamp(28px,5vw,72px);display:flex;align-items:flex-end}
 .auth-a:before{content:"";position:absolute;width:56%;aspect-ratio:1;right:-10%;top:-12%;background:var(--pink);border-radius:42% 58% 63% 37%/41% 44% 56% 59%;z-index:-1;opacity:.95}
 .auth-a:after{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(rgba(17,17,17,.16) 1.2px,transparent 1.3px);background-size:24px 24px;-webkit-mask-image:linear-gradient(to top,#000,transparent 70%);mask-image:linear-gradient(to top,#000,transparent 70%)}
-.auth-a p{font:400 clamp(52px,7.4vw,128px)/.96 var(--display);text-transform:uppercase;letter-spacing:.008em}
+.auth-a p{font:800 clamp(52px,7.4vw,128px)/.96 var(--display);text-transform:none;letter-spacing:.008em}
 .auth-a .mk{--marker:#fff;--on-marker:#111}
 .tabs{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:var(--step);margin-bottom:22px;overflow-x:auto;scrollbar-width:none;max-width:100%}
 .tabs::-webkit-scrollbar{display:none}
@@ -364,7 +364,7 @@ textarea.in{display:block;resize:vertical;font:17px/1.65 var(--serif);caret-colo
 .drop{position:relative;isolation:isolate;border-radius:var(--r);padding:clamp(30px,5vw,60px) 16px;text-align:center;color:var(--mut);background:var(--step);transition:background-color .35s ease,transform .6s var(--spring)}
 .ants{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:-1}
 .ants rect{fill:none;stroke:var(--line2);stroke-width:1.5;stroke-dasharray:8 7;transition:stroke .3s ease}
-.drop>p:first-of-type{font:400 clamp(30px,3.6vw,52px)/1 var(--display);text-transform:uppercase;color:var(--ink);margin-bottom:20px}
+.drop>p:first-of-type{font:800 clamp(30px,3.6vw,52px)/1 var(--display);text-transform:none;color:var(--ink);margin-bottom:20px}
 .drop>p:first-of-type:before{content:"";display:block;width:60px;height:60px;margin:0 auto 18px;border-radius:50%;background:var(--yellow) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 19V5M5 12l7-7 7 7'/%3E%3C/svg%3E") center/24px no-repeat}
 .drop .note{margin:18px auto 0;max-width:48em}
 .drop.over{background:color-mix(in srgb,var(--yellow) 32%,var(--step));transform:scale(1.015)}
@@ -422,7 +422,7 @@ textarea.in{display:block;resize:vertical;font:17px/1.65 var(--serif);caret-colo
 .wshead .page-t{font-size:clamp(48px,8vw,128px);line-height:.88}
 .wstat{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px 36px}
 .wstat p{margin:0;display:flex;align-items:baseline;gap:10px}
-.wstat b{font:400 clamp(36px,4vw,56px)/1 var(--display)}
+.wstat b{font:800 clamp(36px,4vw,56px)/1 var(--display)}
 .wstat span{font-size:15px;color:var(--mut)}
 .wshead .tabs{margin:0;grid-row:1;grid-column:2}
 .wsgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(16px,2.4vw,36px);align-items:start}
@@ -450,7 +450,7 @@ textarea.in{display:block;resize:vertical;font:17px/1.65 var(--serif);caret-colo
 .tile-a{display:flex;flex-wrap:wrap;gap:6px;padding:12px 6px 6px}
 .tile-a .btn{padding:8px 12px;font-size:13px}
 .empty{display:grid;justify-items:start;gap:10px;background:var(--step);border-radius:24px;padding:clamp(24px,3vw,40px)}
-.empty-t{font:400 clamp(28px,3vw,40px)/1 var(--display);text-transform:uppercase;margin:6px 0 0}
+.empty-t{font:800 clamp(28px,3vw,40px)/1 var(--display);text-transform:none;margin:6px 0 0}
 .empty .note{margin:0 0 6px}
 .empty-art{position:relative;width:130px;height:96px}
 .empty-art i{position:absolute;top:4px;width:70px;height:88px;border-radius:10px;background:var(--sheet);box-shadow:0 0 0 2px var(--line2)}
@@ -484,13 +484,13 @@ textarea.in{display:block;resize:vertical;font:17px/1.65 var(--serif);caret-colo
 /* ---------- Akun ---------- */
 .akun{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(16px,3vw,48px);align-items:start}
 .akun-id{position:sticky;top:84px;display:grid;gap:14px;justify-items:start;background:var(--yellow);color:#111;--ink:#111;--mut:#3b3b36;--line2:rgba(17,17,17,.35);--bg:#111;border-radius:28px;padding:clamp(22px,3vw,36px)}
-.ava{width:84px;height:84px;border-radius:50%;background:#111;color:var(--yellow);display:grid;place-items:center;font:400 44px/1 var(--display)}
+.ava{width:84px;height:84px;border-radius:50%;background:#111;color:var(--yellow);display:grid;place-items:center;font:800 44px/1 var(--display)}
 .akun-id .page-t{font-size:clamp(56px,7vw,110px);line-height:.85}
 .akun-mail{margin:0;font-weight:600;overflow-wrap:anywhere;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .akun-mail .pill.y{background:#111;color:var(--yellow)}
 .akun-n{display:flex;gap:28px}
 .akun-n p{margin:0;display:grid}
-.akun-n b{font:400 44px/1 var(--display)}
+.akun-n b{font:800 44px/1 var(--display)}
 .akun-n span{font-size:14px;color:var(--mut)}
 .akun-id .btn:not(.ghost){background:#111;color:var(--yellow)}
 .akun-main{display:grid;gap:14px}
@@ -530,8 +530,8 @@ textarea.in{display:block;resize:vertical;font:17px/1.65 var(--serif);caret-colo
 .verdict{position:relative;overflow:hidden;isolation:isolate;background:var(--yellow);color:#111;--ink:#111;--mut:#3b3b36;--step:rgba(17,17,17,.1);border-radius:28px;padding:clamp(22px,3vw,36px);display:grid;grid-template-columns:auto 1fr;gap:6px 22px;align-items:end}
 .verdict.hot{background:var(--pink)}
 .vscore{display:flex;align-items:baseline;gap:4px;grid-row:span 1}
-.vscore b{font:400 clamp(72px,9vw,132px)/.82 var(--display);letter-spacing:-.01em}
-.vscore span{font:400 26px/1 var(--display);opacity:.6}
+.vscore b{font:800 clamp(72px,9vw,132px)/.82 var(--display);letter-spacing:-.01em}
+.vscore span{font:800 26px/1 var(--display);opacity:.6}
 .vt{min-width:0;padding-bottom:8px}.verdict>.vt:only-of-type{grid-column:1/-1}
 .vk{margin:0 0 4px;font-weight:600;font-size:15px}
 .verdict .gauge{background:rgba(17,17,17,.14);height:12px}
@@ -545,7 +545,7 @@ textarea.in{display:block;resize:vertical;font:17px/1.65 var(--serif);caret-colo
 .skel i{display:block;height:14px;border-radius:999px;background:linear-gradient(90deg,rgba(17,17,17,.1) 0 40%,rgba(17,17,17,.22) 50%,rgba(17,17,17,.1) 60% 100%);background-size:250% 100%}
 .skel i:nth-child(2){width:92%}.skel i:nth-child(3){width:96%}.skel i:nth-child(4){width:64%}
 .ablock{background:var(--step);border-radius:24px;padding:clamp(20px,2.4vw,30px)}
-.ablock h3{font:400 clamp(24px,2.2vw,30px)/1 var(--display);text-transform:uppercase;margin:0 0 14px;letter-spacing:.01em}
+.ablock h3{font:800 clamp(24px,2.2vw,30px)/1 var(--display);text-transform:none;margin:0 0 14px;letter-spacing:.01em}
 .ablock h3+.note{margin:-6px 0 14px}
 .pts{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .pts li{position:relative;padding-left:26px;line-height:1.55}
@@ -574,8 +574,8 @@ textarea.in{display:block;resize:vertical;font:17px/1.65 var(--serif);caret-colo
 .dock-x{width:40px;height:40px;border-radius:50%;border:0;background:var(--step);color:var(--ink);font-size:24px;line-height:1;cursor:pointer;transition:transform .35s var(--spring),background-color .2s}
 .dock-x:hover{background:var(--yellow);color:#111;transform:rotate(90deg)}
 .dock-p .chat{flex:1;max-height:none;margin-bottom:10px;padding:4px}
-.dock-p .chips{margin-bottom:10px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
-.dock-p .chip{white-space:nowrap}
+.dock-p .chips{margin-bottom:10px;flex-wrap:wrap}
+.dock-p .chip{white-space:normal;text-align:left}
 .dock-p .send .btn[disabled]{opacity:.5;cursor:wait}
 .app:has(.dock){padding-bottom:110px}
 @media (max-width:900px){
@@ -605,7 +605,7 @@ textarea.in{display:block;resize:vertical;font:17px/1.65 var(--serif);caret-colo
 /* ---------- Layar proses ---------- */
 #proc{position:fixed;inset:0;background:var(--yellow);color:#111;display:flex;z-index:20}
 .pbox{--ink:#111;width:100%;padding:var(--gut);display:flex;flex-direction:column;justify-content:flex-end;color:#111}
-.pbox ul{list-style:none;padding:0;margin:12px 0 24px;font:400 clamp(40px,8vw,120px)/1.04 var(--display);text-transform:uppercase}
+.pbox ul{list-style:none;padding:0;margin:12px 0 24px;font:800 clamp(40px,8vw,120px)/1.04 var(--display);text-transform:none}
 .pbox li{opacity:.3;transition:opacity .3s ease}
 .pbox li.on,.pbox li.ok{opacity:1}
 .bar2{height:8px;border-radius:999px;background:rgba(17,17,17,.14);overflow:hidden}
@@ -617,7 +617,7 @@ textarea.in{display:block;resize:vertical;font:17px/1.65 var(--serif);caret-colo
 .dlg{position:relative;width:min(460px,100%);background:var(--bg);color:var(--ink);border-radius:24px;padding:28px;box-shadow:0 30px 80px -20px rgba(0,0,0,.45);opacity:0;transform:translateY(24px) scale(.96);transition:opacity .25s ease,transform .5s var(--spring)}
 .dlg-w.in .dlg-bg{opacity:1}.dlg-w.in .dlg{opacity:1;transform:none}
 .dlg-w.out .dlg-bg{opacity:0}.dlg-w.out .dlg{opacity:0;transform:translateY(12px) scale(.98);transition-duration:.2s}
-.dlg h2{font-family:var(--display);font-size:30px;line-height:1;text-transform:uppercase;margin:0 0 12px;letter-spacing:.01em}
+.dlg h2{font-family:var(--display);font-size:30px;line-height:1;text-transform:none;margin:0 0 12px;letter-spacing:.01em}
 .dlg.danger h2{color:var(--pink)}
 .dlg p{margin:0 0 18px;font-size:16px;line-height:1.55;color:var(--ink)}
 .dlg-in{width:100%;font:inherit;font-size:16px;padding:14px 16px;border-radius:14px;border:2px solid var(--line);background:var(--step);color:var(--ink);margin:0 0 18px}
@@ -657,7 +657,7 @@ html.dlg-open{overflow:hidden}
 /* Pembuka situs */
 #intro{position:fixed;inset:0;z-index:80;background:var(--yellow);color:#111;display:flex;flex-direction:column;justify-content:center;padding:var(--gut);clip-path:inset(0 0 0 0);transition:clip-path 900ms var(--ease-in-out)}
 #intro.out{clip-path:inset(0 0 100% 0)}
-.intro-w{font:400 clamp(60px,13vw,230px)/.92 var(--display);text-transform:uppercase;transition:transform 900ms var(--ease-in-out)}
+.intro-w{font:800 clamp(60px,13vw,230px)/.92 var(--display);text-transform:none;transition:transform 900ms var(--ease-in-out)}
 #intro.out .intro-w{transform:translateY(-40px)}
 .intro-l{display:block;overflow:clip}
 .intro-l i{display:inline-block;font-style:normal;animation:intro-up 800ms var(--ease-expo) both;animation-delay:calc(var(--i)*38ms)}
@@ -687,11 +687,26 @@ html.intro .enter,html.intro .enter *{animation-play-state:paused!important}
   .big-h,.head h2{font-size:12vw}
   .tcard{height:auto;min-height:360px}
 }
+/* iPad dan HP: menu dilipat ke tombol Menu agar bilah atas tidak sesak */
+@media(max-width:1100px){
+  #burger{display:inline-flex}
+  .links{display:none;position:absolute;left:auto;right:10px;width:min(340px,calc(100% - 20px));top:calc(100% + 6px);background:var(--sheet);border:1px solid var(--line);border-radius:var(--r);padding:12px;box-shadow:var(--shadow-lg);flex-direction:column;align-items:stretch;gap:6px;transform-origin:top right}
+  .links.open{display:flex}
+  .links .btn{width:100%;padding-block:13px}
+  .links>.note{max-width:none;text-align:center;padding:4px 0 8px}
+}
+/* Layar sentuh: setiap tombol cukup besar untuk jari (minimal 44px) */
+@media(pointer:coarse){
+  .btn,.chip,.hit,.dpause,.back,.tabs button,.seg button,.footlink,.risk,.dock-x,.tile .btn{min-height:44px}
+  .dpause{font-size:13.5px;padding-inline:14px}
+  .faq-i summary,.acc-b{min-height:52px}
+  .logo{min-height:44px}
+}
 @media(max-width:640px){
   body{font-size:16px}
   #burger{display:inline-flex}
   .ai-pill{display:none}
-  .links{display:none;position:absolute;left:10px;right:10px;top:calc(100% + 6px);background:var(--sheet);border:1px solid var(--line);border-radius:var(--r);padding:12px;box-shadow:var(--shadow-lg);flex-direction:column;align-items:stretch;gap:6px;transform-origin:top right}
+  .links{display:none;position:absolute;left:10px;right:10px;width:auto;top:calc(100% + 6px);background:var(--sheet);border:1px solid var(--line);border-radius:var(--r);padding:12px;box-shadow:var(--shadow-lg);flex-direction:column;align-items:stretch;gap:6px;transform-origin:top right}
   .links.open{display:flex}
   .links .btn{width:100%;padding-block:13px}
   .links>.note{max-width:none;text-align:center;padding:4px 0 8px}
@@ -832,10 +847,216 @@ html.intro .enter,html.intro .enter *{animation-play-state:paused!important}
   .cur,.cur-dot,#intro{display:none}
 }
 
+/* ============================================================
+   Lapisan hi-fi: panggung gelap, objek 3D, dan kartu melayang
+   ============================================================ */
+:root{--pink:#ff6b8f;--risk:#e2483a;--amber:#e59a1a;--night:#0c0c0b;--night2:#1a1a18;--night3:#262624}
+h1,h2,h3,.big-h,.page-t,.statement{letter-spacing:-.045em}
+.lede,.note,p{text-wrap:pretty}
+h1,h2,.big-h,.page-t{text-wrap:balance}
+
+/* Tombol bahasa */
+.lang-b{gap:2px;padding:6px 7px!important;display:inline-flex;align-items:center;flex:none;min-width:max-content}
+header .bar>.btn{flex:none}@media (max-width:365px){.logo{font-size:0!important}}.tb-i{display:none;font-size:17px;line-height:1}
+@media (max-width:520px){.theme-b .tb-t{display:none}.theme-b .tb-i{display:block}.theme-b{min-width:44px;padding-inline:0!important;justify-content:center}}
+@media (max-width:420px){header .bar{gap:6px!important}header .bar>.btn{padding-inline:10px!important}.lang-b{padding:3px!important;gap:0!important}.lang-b .lang-o{padding:5px 6px}.theme-b{min-width:40px;padding-inline:0!important}.logo{font-size:14.5px!important;gap:6px!important;letter-spacing:0}.logo .mark{width:20px;height:20px}.lang-o{font-size:11px}}
+.lang-o{padding:4px 7px;border-radius:999px;font:700 12px/1 var(--sans);letter-spacing:.02em;opacity:.55;transition:background-color .3s,color .3s,opacity .3s}
+html[lang="id"] .lang-o[data-l="id"],html[lang="en"] .lang-o[data-l="en"]{background:var(--ink);color:var(--bg);opacity:1}
+
+/* Bilah atas gelap selama berada di atas panggung pembuka */
+header.on-dark{background:color-mix(in srgb,var(--night) 82%,transparent);color:#f5f5f2;--ink:#f5f5f2;--bg:#0c0c0b;--line2:#3a3a36;--step:#1e1e1c;--mut:#a8a8a0}
+header.on-dark .logo{color:#fff}
+header.on-dark .btn:not(.ghost){background:var(--yellow);color:#111}
+
+/* ---------- Pembuka ---------- */
+.hx{background:var(--night);color:#f5f5f2;--ink:#f5f5f2;--mut:#b9b9b2;--line2:#3a3a36;text-align:center;padding-top:clamp(56px,8vw,120px);padding-bottom:clamp(90px,11vw,170px);overflow:clip;isolation:isolate}
+.hx-glow{position:absolute;inset:auto 0 -10% 0;height:70%;z-index:-1;background:radial-gradient(60% 60% at 50% 100%,rgba(255,225,77,.16),transparent 70%);pointer-events:none}
+.hx h1{font-size:clamp(52px,9.6vw,156px);line-height:.92;margin:0 auto clamp(26px,3vw,40px);color:#fff;max-width:12ch}
+.hx h1 .ln>span{white-space:normal}
+.hx .hl{color:#0c0c0b;background:none;position:relative;isolation:isolate;padding:0 .1em;display:inline-block;transform:rotate(-2deg)}
+.hx .hl:before{content:"";position:absolute;inset:.06em 0 .02em;background:var(--yellow);border-radius:.08em;z-index:-1;transform-origin:left}
+.hx .hero-t{max-width:680px;margin:0 auto}
+.hx .lede{margin:0 auto 32px;color:#cfcfc8;font-size:clamp(17px,1.5vw,20px)}
+.hx-cta{justify-content:center}
+.hx .btn{min-height:56px;padding-inline:28px;font-size:16px}
+.hx .btn.hx-go{background:var(--yellow);color:#111;--bf:#fff}
+.hx .btn.ghost{color:#fff;box-shadow:inset 0 0 0 1.5px #3a3a36}
+.hx-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 26px;margin-top:26px;font-size:14px;color:#a8a8a0}
+.hx-meta span{display:inline-flex;align-items:center;gap:8px}
+.hx-meta span:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--yellow)}
+
+/* Jendela demo miring di atas panggung */
+.hx-stage{position:relative;max-width:1180px;margin:clamp(56px,7vw,96px) auto 0;perspective:2200px;text-align:left}
+.hx .demo{position:relative;z-index:1;background:var(--night2);border:0;border-radius:26px;padding:12px;box-shadow:0 0 0 1px #2e2e2b,0 60px 120px -40px rgba(255,225,77,.25);overflow:visible;transform-origin:50% 100%}
+.hx .demo-bar{background:transparent;color:#a8a8a0;padding:6px 10px 14px;justify-content:flex-start;gap:12px}
+.hx .demo-bar b{color:#f5f5f2}
+.hx .demo-bar>span{margin-left:auto;margin-right:clamp(0px,12vw,170px)}
+.hx .demo-bar i{color:var(--yellow)}
+.hx .dpause{background:#262624;color:#f5f5f2}
+.hx .demo-body{gap:12px;--ink:#111;--mut:#5e5e58;--sheet:#fff;--line:#ecebe5;--line2:#d6d5ce;--bg:#fff;--step:#f5f5f2;color:#111}
+.dd-w{position:relative;overflow:hidden;border-radius:18px;background:#fff}
+.hx .paper.demo-doc{border-radius:18px;height:clamp(320px,30vw,420px);font-size:17px;line-height:1.85;padding:clamp(20px,2.4vw,34px)}
+.hx .demo-chat{border-radius:18px;background:#f5f5f2}
+.scan-beam{position:absolute;left:0;right:0;top:40%;height:3px;background:var(--yellow);box-shadow:0 0 24px 8px rgba(255,225,77,.55),0 -40px 60px rgba(255,225,77,.18);pointer-events:none;opacity:0}
+.hx-sheet{position:absolute;width:320px;height:400px;background:#fff;color:#55554f;border-radius:14px;padding:24px;font:13px/1.8 var(--serif);text-align:left;opacity:.92;pointer-events:none}
+.hx-sheet b{display:block;font:700 12px/1.3 var(--sans);color:#111;margin-bottom:10px}
+.hx-sheet mark{color:#111;background:#c8f0d8;padding:0 .1em}
+.hx-sheet mark.p{background:#ffd6e2}
+.hx-sheet-a{left:-90px;top:40px;transform:rotate(-11deg)}
+.hx-sheet-b{right:-96px;top:10px;transform:rotate(9deg)}
+.fc{position:absolute;z-index:2;color:#111;background:#fff;border-radius:16px;padding:14px 18px;display:flex;align-items:center;gap:12px;text-align:left;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);pointer-events:none}
+.fc b{display:block;font:600 14px/1.3 var(--sans)}
+.fc small{display:block;font-size:12px;color:#5e5e58;margin-top:2px}
+.fc-score{right:-44px;top:-96px;width:230px;display:block;background:var(--yellow);border-radius:20px;padding:20px 22px;rotate:4deg}
+.fc-score p{margin:0;font:600 13px/1 var(--sans)}
+.fc-score>b{font:800 68px/1 var(--display);letter-spacing:-.04em;margin:8px 0 6px}
+.fc-score>b small{display:inline;font-size:22px;color:#111}
+.fc-score>i{display:block;height:8px;border-radius:9px;background:rgba(17,17,16,.15)}
+.fc-score>i>i{display:block;height:100%;border-radius:inherit;background:#111;transform-origin:left}
+.fc-risk{left:-86px;top:-36px;rotate:-5deg}
+.fc-dot{flex:none;width:12px;height:12px;border-radius:50%;background:var(--risk);box-shadow:0 0 0 5px #fbe1de}
+.fc-law{left:-70px;bottom:-26px;rotate:3deg}
+.fc-sec{flex:none;width:34px;height:34px;border-radius:9px;background:#111;color:var(--yellow);display:grid;place-items:center;font:700 15px var(--sans)}
+.fc-ok{right:-60px;bottom:-22px;background:#1f8a57;color:#fff;border-radius:999px;font:600 14px/1 var(--sans);padding:12px 18px;rotate:-4deg}
+
+/* Objek 3D: stabilo dan tumpukan kertas */
+.o3d{position:absolute;pointer-events:none;z-index:0;perspective:1000px}
+.o3d-pen{right:clamp(8px,6vw,110px);top:clamp(240px,23vw,340px);width:290px;height:60px}
+.pen{position:relative;width:290px;height:60px;transform-style:preserve-3d;transform:rotateX(-20deg) rotateY(-24deg) rotateZ(-26deg)}
+.pr{position:absolute;top:0;width:var(--l);height:var(--h);transform-style:preserve-3d}
+.pr-cap{left:216px}.pr-body{left:26px}.pr-tip{left:0;top:12px}
+.pf{position:absolute;left:0;top:0;display:block}
+.pr-body .f{background:#ffe14d}.pr-body .b{background:#e6c52e}.pr-body .t{background:#fff09a}.pr-body .u{background:#c9a920}.pr-body .s{background:#d9b827}
+.pr-cap .f{background:#1a1a18}.pr-cap .b{background:#0e0e0d}.pr-cap .t{background:#3a3a36}.pr-cap .u{background:#000}.pr-cap .s{background:#222220}
+.pr-tip .f{background:#ffd21f}.pr-tip .b{background:#e6b80e}.pr-tip .t{background:#fff09a}.pr-tip .u{background:#c99d10}.pr-tip .s{background:#f2c51c}
+.pr-txt{position:absolute;left:22px;top:50%;margin-top:-8px;font:800 15px/16px var(--display);letter-spacing:.08em;color:#111}
+.o3d-stack{left:clamp(4px,4vw,60px);top:clamp(160px,18vw,300px);width:170px;height:220px;perspective:900px}
+.stk{position:relative;width:170px;height:220px;transform-style:preserve-3d;transform:rotateX(58deg) rotateZ(-28deg)}
+.stk-s{position:absolute;inset:0;border-radius:6px;background:hsl(60 6% calc(90% + var(--z)*3%));transform:translateZ(calc(var(--z)*9px)) translate(calc(var(--z)*-3px),calc(var(--z)*-4px));padding:16px;font:9.5px/1.6 var(--serif);color:#55554f;text-align:left}
+.stk-s b{display:block;font:700 9px/1.2 var(--sans);color:#111;margin-bottom:6px}
+.stk-s mark{background:var(--yellow);color:#111}
+
+/* ---------- Sebelum dan sesudah ---------- */
+.ba-h{font-size:clamp(44px,7vw,110px);line-height:.95;text-align:center;margin-bottom:clamp(32px,4vw,56px)}
+.ba-mark{display:inline-block;background:#111;color:var(--yellow);padding:0 .14em;border-radius:.08em;rotate:1.5deg}
+:root[data-theme="dark"] .ba-mark{background:var(--yellow);color:#111}
+.ba-g{display:grid;grid-template-columns:1fr auto 1fr;align-items:stretch}
+.ba-before{position:relative;overflow:hidden;background:var(--sheet);border-radius:24px;padding:clamp(24px,3vw,36px);min-height:440px}
+.ba-before:after{content:"";position:absolute;left:0;right:0;bottom:0;height:150px;background:linear-gradient(transparent,var(--sheet));pointer-events:none}
+.ba-k{margin:0 0 16px;font:600 13px/1.3 var(--sans);color:var(--danger)}
+.ba-after .ba-k{color:#8fe0b4}
+.ba-wall{margin:0;font:14px/1.75 var(--serif);color:var(--mut);text-align:justify;hyphens:auto}
+.ba-arrow{align-self:center;width:72px;height:72px;border-radius:50%;background:var(--yellow);color:#111;display:grid;place-items:center;margin:0 -36px;z-index:1;box-shadow:0 0 0 10px var(--bg)}
+.ba-after{background:var(--night);color:#f5f5f2;border-radius:24px;padding:clamp(24px,3vw,36px) clamp(24px,3vw,36px) clamp(24px,3vw,36px) clamp(40px,4vw,56px);display:flex;flex-direction:column;gap:12px}
+.ba-i{display:flex;gap:14px;align-items:flex-start;background:var(--night2);border-radius:16px;padding:16px 18px}
+.ba-i b{display:block;font:600 17px/1.35 var(--sans)}
+.ba-i small{display:block;margin-top:4px;font-size:14px;color:#a8a8a0}
+.ba-d{flex:none;width:10px;height:10px;border-radius:50%;margin-top:7px;background:#ff6b5b}
+.ba-d.a{background:#ffb020}
+.ba-score{margin-top:auto;display:flex;align-items:center;gap:14px;background:var(--yellow);color:#111;border-radius:16px;padding:16px 18px}
+.ba-score>b{font:800 42px/1 var(--display);letter-spacing:-.04em}
+.ba-score span{font-size:14px;line-height:1.4}
+
+/* ---------- Halaman dokumen: kartu skor gelap dengan cincin ---------- */
+.verdict{background:var(--night);color:#f5f5f2;--ink:#f5f5f2;--mut:#b9b9b2;--step:#262624;grid-template-columns:auto 1fr;align-items:center}
+.verdict.hot{background:var(--night)}
+.vscore{--sc:0;position:relative;width:clamp(112px,11vw,140px);aspect-ratio:1;border-radius:50%;background:conic-gradient(var(--yellow) calc(var(--sc)*1%),#2e2e2b 0);display:grid;place-items:center;align-self:center}
+.verdict.hot .vscore{background:conic-gradient(#ff6b5b calc(var(--sc)*1%),#2e2e2b 0)}
+.vscore:before{content:"";position:absolute;inset:13px;border-radius:50%;background:var(--night)}
+.vscore b{position:relative;font-size:clamp(40px,4vw,52px);line-height:1}
+.vscore span{display:none}
+.vk{color:var(--yellow)}
+.verdict.hot .vk{color:#ff8a7a}
+.verdict .gauge{background:#2e2e2b}.verdict .gauge i{background:var(--yellow)}
+.verdict.hot .gauge i{background:#ff6b5b}
+.vstat .btn:not(.ghost){background:var(--yellow);color:#111}
+.vstat .btn.ghost{color:#f5f5f2;box-shadow:inset 0 0 0 1.5px #3a3a36}
+.verdict .skel i{background:linear-gradient(90deg,#262624 0 40%,#3a3a36 50%,#262624 60% 100%);background-size:250% 100%}
+.verdict .note{color:#a8a8a0}
+.ablock .rp{background:#111;color:var(--yellow)}
+:root[data-theme="dark"] .ablock .rp{background:var(--yellow);color:#111}
+
+/* Chat dokumen: panel gelap */
+.dock-p{background:var(--night);color:#f5f5f2;--ink:#f5f5f2;--bg:#0c0c0b;--sheet:#1f1f1d;--line:#2e2e2b;--line2:#3a3a36;--step:#262624;--mut:#a8a8a0;box-shadow:0 30px 80px -24px rgba(0,0,0,.6)}
+.dock-p .m.u{background:#fff;color:#111}
+.dock-p .m.a{background:#1f1f1d;border-color:#2e2e2b}
+.dock-p .chip{color:#f5f5f2;border-color:#3a3a36}
+.dock-p .in{background:#1f1f1d;border-color:#2e2e2b;color:#fff}
+.dock-p .send .btn{background:var(--yellow);color:#111}
+.dock-p .badge{background:#1f3b2c;color:#8fe0b4}
+.dock-x{background:#262624;color:#fff}
+
+/* ---------- Layar sedang: tablet ---------- */
+@media(max-width:1100px){
+  .hx-sheet,.fc-ok,.fc-law{display:none}
+  .fc-score{right:-8px;top:-64px;width:190px;padding:16px 18px}
+  .fc-score>b{font-size:52px}
+  .fc-risk{left:-8px;top:auto;bottom:-30px}
+  .o3d-pen{transform:scale(.7);transform-origin:right top;top:60px;right:0}
+  .o3d-stack{transform:scale(.7);transform-origin:left top;top:70px;left:0}
+}
+@media(max-width:900px){
+  .ba-g{grid-template-columns:1fr}
+  .ba-arrow{margin:-28px auto;rotate:90deg;width:60px;height:60px}
+  .ba-before{min-height:300px}
+  .ba-after{padding-left:clamp(20px,5vw,32px);padding-top:44px}
+  .verdict{grid-template-columns:auto 1fr}
+  .dock-t{align-self:stretch;justify-content:flex-start}
+  .dock-l{flex:1;text-align:left}
+}
+/* ---------- HP ---------- */
+@media(max-width:640px){
+  .hx{padding-top:40px;padding-bottom:84px;text-align:left}
+  .hx h1{font-size:15vw;margin-left:0;max-width:none}
+  .hx .hero-t{margin:0}
+  .hx .lede{margin-left:0}
+  .hx-cta,.hx-meta{justify-content:flex-start}
+  .hx .btn{flex:1 1 100%}
+  .o3d-stack{display:none}
+  .o3d-pen{transform:scale(.48);top:6px;right:-34px;opacity:.95}
+  .hx-stage{margin-top:64px}
+  .hx .demo{padding:8px;border-radius:20px}
+  .hx .demo-bar{flex-wrap:wrap}
+  .hx .demo-bar>span{margin-left:0}
+  .hx .paper.demo-doc{height:220px;font-size:15px}
+  .fc-score{width:150px;top:-58px;right:-4px;padding:12px 14px;rotate:3deg}
+  .fc-score>b{font-size:40px}
+  .fc-score>b small{font-size:16px}
+  .fc-risk{display:none}
+  .ba-h{font-size:12.5vw;text-align:left}
+  .ba-wall{font-size:13px}
+}
+
+/* ---------- Gerak hi-fi ---------- */
+@media(prefers-reduced-motion:no-preference){
+  .pen{animation:pen-spin 9s ease-in-out infinite alternate}
+  .stk{animation:stk-sway 11s ease-in-out infinite alternate}
+  @keyframes pen-spin{to{transform:rotateX(-30deg) rotateY(28deg) rotateZ(-14deg)}}
+  @keyframes stk-sway{to{transform:rotateX(52deg) rotateZ(-8deg) translateY(-14px)}}
+  .fc{animation:fc-float 6s ease-in-out infinite}
+  .fc-risk{animation-delay:-2s}.fc-law{animation-delay:-4s}.fc-ok{animation-delay:-1s}
+  @keyframes fc-float{50%{translate:0 -12px}}
+  .scan-beam{animation:scan-y 3.6s ease-in-out infinite}
+  @keyframes scan-y{0%{top:6%;opacity:0}12%{opacity:1}88%{opacity:1}100%{top:96%;opacity:0}}
+  .enter .hx .hl:before{animation:hl-in 900ms var(--ease-in-out) 700ms both}
+  @keyframes hl-in{from{transform:scaleX(0)}to{transform:none}}
+  .enter .hx-stage{animation:stage-in 1400ms var(--ease-expo) 250ms both}
+  @keyframes stage-in{from{opacity:0;transform:translateY(90px) rotateX(24deg)}to{opacity:1;transform:none}}
+  .enter .hx-meta,.enter .hx-cta{animation:rise 800ms var(--ease-expo) 420ms both}
+  .enter .o3d{animation:o3d-in 1400ms var(--ease-expo) 500ms both}
+  @keyframes o3d-in{from{opacity:0;scale:.6}to{opacity:1;scale:1}}
+  .enter .fc-score>i>i{animation:grow 1400ms var(--ease-expo) 900ms both}
+  html.js .ba-i{opacity:0;transform:translateX(30px)}
+  html.js .ba-after.is-in .ba-i{opacity:1;transform:none;transition:opacity .6s ease calc(.2s + var(--i)*.12s),transform .8s var(--ease-expo) calc(.2s + var(--i)*.12s)}
+  html.js .ba-before .ba-wall{transition:opacity 1.2s ease .4s}
+  html.js .ba-before.is-in .ba-wall{opacity:.55}
+}
+
 </style></head><body>
 <header><div class="bar">
 <button class="logo" data-act="go:home" aria-label="Beranda"><span class="mark"></span>Penjelas Dokumen</button><span class="sp"></span><span id="ai-indicator" class="ai-pill" role="status" aria-live="polite">Memeriksa AI</span>
-<button class="btn ghost sm" data-act="theme" aria-label="Ganti tema">Tema</button>
+<button class="btn ghost sm lang-b" data-act="lang" aria-label="Ganti bahasa ke English" data-notr><span class="lang-o" data-l="id">ID</span><span class="lang-o" data-l="en">EN</span></button>
+<button class="btn ghost sm theme-b" data-act="theme" aria-label="Ganti tema"><span class="tb-i" aria-hidden="true">◐</span><span class="tb-t">Tema</span></button>
 <button class="btn ghost sm" id="burger" data-act="menu" aria-label="Menu">Menu</button>
 <nav class="links" id="links"></nav></div></header>
 <main id="app"></main>
@@ -846,9 +1067,126 @@ html.intro .enter,html.intro .enter *{animation-play-state:paused!important}
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js"></script>
 <script>
-const SAMPLE="PERJANJIAN SEWA RUMAH. Pasal 1: Sewa sebesar Rp2.000.000 per bulan dibayar paling lambat tanggal 5. Pasal 2: Uang jaminan Rp4.000.000 tidak dapat dikembalikan jika penyewa berhenti sebelum masa sewa berakhir. Pasal 3: Keterlambatan pembayaran dikenakan denda 2% per hari dari nilai sewa. Pasal 4: Pemilik berhak menaikkan harga sewa kapan saja dengan pemberitahuan 7 hari. Pasal 5: Masa sewa 12 bulan dan diperpanjang otomatis jika tidak ada pemberitahuan 30 hari sebelumnya.";
-const SAMPLE2="LAPORAN PENJUALAN KUARTAL 3. Penjualan naik 12% dibanding kuartal 2 menjadi Rp480 juta. Biaya operasional turun 5% karena efisiensi pengiriman. Target kuartal 4 adalah Rp520 juta dan harus dicapai sebelum 31 Desember. Pelanggan baru bertambah 140 orang, sebagian besar dari media sosial. Kesimpulan: strategi promosi digital efektif dan perlu dilanjutkan.";
-const DISC="Catatan: penjelasan ini dibuat otomatis dan perlu diperiksa kembali. Untuk keputusan penting, konsultasikan dengan ahlinya.";
+/* ---------- Bahasa: Indonesia (bawaan) atau Inggris ----------
+   Teks antarmuka ditulis dalam bahasa Indonesia. Dalam mode Inggris, setiap teks yang tampil
+   diganti lewat kamus EN (dan pola EN_RE untuk teks yang memuat angka). Isi dokumen, nama berkas,
+   dan pesan chat tidak pernah diterjemahkan. */
+let LANG=(()=>{try{const v=localStorage.getItem("pd_lang");if(v==="en"||v==="id")return v}catch(e){}return "id"})();
+document.documentElement.lang=LANG;
+const EN={},EN_RE=[];
+function tr(s){if(LANG!=="en"||s==null)return s;const str=String(s),k=str.trim();if(!k)return str;let v=EN[k];if(v===undefined){for(const [re,r] of EN_RE){if(re.test(k)){v=k.replace(re,r);break}}}if(v===undefined){if(window.__miss)window.__miss.add(k);return str}return str.replace(k,v)}
+const TR_SKIP="script,style,textarea,select,[data-notr],.paper,.docv,.pgv,.tile-p,.snip,.vs,.pts,.rt,.tile-nm,.nm,.legal-result,.lg-x,.akun-mail,.dlg-copy,#links>.note,.qn,.tw";
+const TR_ATTRS=["aria-label","title","placeholder","alt","content"];
+function trText(n){const p=n.parentElement;if(!p||p.closest(TR_SKIP)||p.classList.contains("m"))return;
+ if(n.__o===undefined||n.nodeValue!==n.__t)n.__o=n.nodeValue;const t=LANG==="en"?tr(n.__o):n.__o;n.__t=t;if(n.nodeValue!==t)n.nodeValue=t}
+function trAttrs(el){if(!el.attributes||!el.attributes.length)return;for(const a of TR_ATTRS){if(!el.hasAttribute(a))continue;if(a==="content"&&el.tagName!=="META")continue;const o=el.__oa||(el.__oa={}),d=el.__ta||(el.__ta={}),cur=el.getAttribute(a);if(o[a]===undefined||cur!==d[a])o[a]=cur;const t=LANG==="en"?tr(o[a]):o[a];d[a]=t;if(cur!==t)el.setAttribute(a,t)}}
+function trDom(root){if(!root)return;if(root.nodeType===3){trText(root);return}if(root.nodeType!==1||(root.closest&&root.closest(TR_SKIP)))return;trAttrs(root);
+ const w=document.createTreeWalker(root,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT,{acceptNode:x=>x.nodeType===1&&x.matches(TR_SKIP)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});let x;while((x=w.nextNode()))x.nodeType===3?trText(x):trAttrs(x)}
+new MutationObserver(ms=>{if(LANG!=="en")return;for(const m of ms){if(m.type==="childList")m.addedNodes.forEach(trDom);else if(m.type==="characterData")trText(m.target);else trAttrs(m.target)}}).observe(document.documentElement,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:TR_ATTRS});
+/* Semua permintaan ke server membawa bahasa pilihan, supaya AI dan pesan server ikut bahasanya. */
+(()=>{const f=window.fetch.bind(window);window.fetch=(u,o={})=>{if(typeof u==="string"&&u.startsWith("/api/")){const h=new Headers(o.headers||{});h.set("X-Lang",LANG);o={...o,headers:h}}return f(u,o)}})();
+Object.assign(EN,{
+"Penjelas Dokumen":"Penjelas Dokumen",
+"Unggah PDF, DOCX, TXT, atau foto dokumen. Penjelas Dokumen merangkum, menyorot hal penting, dan menjawab dengan rujukan ke kalimat sumbernya.":"Upload a PDF, DOCX, TXT, or a photo of a document. Penjelas Dokumen summarizes it, highlights what matters, and answers with a reference to the source sentence.",
+"Pahami dokumen apa pun: ringkasan, sorotan bagian penting, dan jawaban dengan rujukan ke sumbernya.":"Understand any document: a summary, highlights of what matters, and answers that point to their source.",
+"Beranda":"Home","Ganti tema":"Change theme","Tema":"Theme","Menu":"Menu","Ruang kerja":"Workspace","Akun":"Account","Dasbor pemilik":"Owner dashboard","Keluar":"Sign out","Masuk":"Sign in","Daftar":"Sign up","Cara kerja":"How it works","Tanya jawab":"FAQ","Privasi":"Privacy","Syarat":"Terms","Tautan bawah":"Footer links","· © 2026":"· © 2026",
+"AI aktif":"AI active","AI belum aktif":"AI not active","AI belum aktif · masukkan kunci API":"AI not active · enter an API key","AI tidak terhubung":"AI not connected","AI tidak terhubung · periksa koneksi":"AI not connected · check the connection","Akses AI ditolak":"AI access denied","Akses AI ditolak · periksa izin proyek atau model":"AI access denied · check project or model permissions","Batas AI tercapai":"AI limit reached","Kunci API tidak valid":"Invalid API key","Kunci API tidak valid · periksa kembali":"Invalid API key · check it again","Kunci API perlu diperiksa":"The API key needs checking","Memeriksa status AI":"Checking AI status","Memeriksa status AI…":"Checking AI status…","Memeriksa AI":"Checking AI","Layanan AI dapat dihubungi":"The AI service can be reached","Pemilik belum memasang kunci API":"The owner has not added an API key","Periksa izin proyek atau model":"Check project or model permissions","Status layanan AI perlu diperiksa":"The AI service status needs checking","Status AI belum bisa diperiksa":"The AI status cannot be checked yet","Status AI belum diketahui":"AI status unknown",
+"PDF":"PDF","DOCX":"DOCX","TXT":"TXT","Foto":"Photos","PDF scan":"Scanned PDF","Kontrak":"Contracts","Laporan":"Reports","Jurnal":"Journals","Invoice":"Invoices","Surat":"Letters",
+"Dokumen apa pun.":"Any document.","Sorotannya menyesuaikan jenis dokumennya. Ini beberapa contohnya.":"The highlights adapt to the kind of document. Here are a few examples.",
+"Dokumen dan riwayat tiap pengguna juga disimpan terpisah per akun.":"Each user's documents and history are also stored separately per account.",
+"Tiga langkah, dari unggah sampai jawaban yang bisa kamu periksa sendiri.":"Three steps, from upload to an answer you can check yourself.",
+"Baca.":"Read.","Unggah PDF, DOCX, TXT, atau foto dokumen. Isinya dipecah menjadi kalimat yang bisa ditunjuk satu per satu.":"Upload a PDF, DOCX, TXT, or a photo of a document. Its content is split into sentences that can be pointed to one by one.",
+"Sorot.":"Highlight.","Angka, tenggat, dan klausul berisiko ditandai langsung di dokumen, seperti saat kamu memegang stabilo.":"Numbers, deadlines, and risky clauses are marked right in the document, as if you were holding a highlighter.",
+"Tanya.":"Ask.","Setiap jawaban menunjuk kalimat asalnya, jadi kamu bisa memeriksanya sendiri.":"Every answer points to its source sentence, so you can check it yourself.",
+"Coba analisis contoh dokumen sebelum membuat akun. Teks di tester ini tidak disimpan.":"Try analysing a sample document before creating an account. Text in this tester is not saved.",
+"Coba analisis":"Analyse","Contoh kontrak":"Sample contract","Contoh laporan":"Sample report","Ringkasan:":"Summary:",
+"Menolak mengarang":"Refuses to make things up","Jika tidak ada di dokumen, ia bilang tidak ada. Penjelasan umum diberi tanda terpisah.":"If it is not in the document, it says so. General explanations are marked separately.",
+"Sorotannya menyesuaikan":"Highlights that adapt","Kontrak, laporan, jurnal, atau invoice punya hal penting yang berbeda. Ganti jenisnya dan lihat bedanya.":"Contracts, reports, journals, and invoices each have different key points. Switch the type and see the difference.",
+"Lima bagian yang bekerja saat kamu mengunggah dan bertanya.":"Five parts that work when you upload and ask.",
+"Situs web":"Website","Pembacaan dokumen":"Document reading","Pencarian isi":"Content search","Layanan AI":"AI service","Penyimpanan data":"Data storage",
+"Situs web: pengguna dapat masuk, mengunggah dokumen, dan mengelola akunnya. Data setiap pengguna dipisahkan.":"Website: users can sign in, upload documents, and manage their account. Each user's data is kept separate.",
+"Pembacaan dokumen: teks dalam PDF dibaca langsung. Foto dan PDF hasil pindai dibaca oleh layanan AI eksternal setelah pengguna menyetujui, atau dibaca di server.":"Document reading: text in a PDF is read directly. Photos and scanned PDFs are read by an external AI service after the user agrees, or read on the server.",
+"Pencarian isi dokumen: untuk dokumen panjang, hanya kalimat yang paling relevan dengan pertanyaan yang dikirim ke AI. Dokumen di ruang kerja juga bisa dicari berdasarkan nama atau isinya.":"Content search: for long documents, only the sentences most relevant to the question are sent to the AI. Documents in the workspace can also be searched by name or content.",
+"Layanan AI: menjawab dari isi dokumen dengan menyebut kalimat sumbernya, dan menandai bila jawaban berupa penjelasan umum. Teks dikirim hanya setelah pengguna menyetujui.":"AI service: answers from the document content and names the source sentence, and marks answers that are general explanations. Text is sent only after the user agrees.",
+"Penyimpanan data: akun, dokumen, dan percakapan setiap pengguna disimpan terpisah.":"Data storage: each user's account, documents, and conversations are stored separately.",
+"Apakah gratis?":"Is it free?","Ya, semua fitur bisa dipakai gratis. Supaya layanan AI tetap tersedia untuk semua orang, setiap akun dibatasi 100 permintaan AI per hari.":"Yes, every feature is free. To keep the AI service available for everyone, each account is limited to 100 AI requests per day.",
+"Berkas apa saja yang bisa dibaca?":"Which files can it read?","PDF, DOCX, TXT, dan foto (PNG, JPG, WEBP), maksimal 10 MB per berkas. Foto dan PDF hasil pindai dibaca sampai 8 halaman pertama.":"PDF, DOCX, TXT, and photos (PNG, JPG, WEBP), up to 10 MB per file. Photos and scanned PDFs are read up to the first 8 pages.",
+"Apakah dokumenku aman?":"Is my document safe?","Dokumen setiap akun disimpan terpisah. Berkas aslinya tidak disimpan, hanya teks hasil pembacaannya. Teks dikirim ke layanan AI hanya setelah kamu setuju. Tetap hindari mengunggah dokumen rahasia.":"Each account's documents are stored separately. The original file is not kept, only the text read from it. Text is sent to the AI service only after you agree. Still, avoid uploading confidential documents.",
+"Bagaimana kalau AI salah?":"What if the AI is wrong?","Bisa saja terjadi. Karena itu setiap jawaban dari dokumen menunjuk kalimat sumbernya, jadi kamu bisa memeriksanya sendiri. Penjelasan umum yang bukan dari dokumen diberi tanda terpisah.":"It can happen. That is why every answer from the document points to its source sentence, so you can check it yourself. General explanations that are not from the document are marked separately.",
+"Apakah ini nasihat hukum?":"Is this legal advice?","Bukan. Penjelas Dokumen membantu membaca dan menandai hal yang perlu ditinjau. Untuk keputusan penting, konsultasikan dengan ahlinya.":"No. Penjelas Dokumen helps you read and marks what needs reviewing. For important decisions, consult an expert.",
+"Bisakah dataku dihapus?":"Can my data be deleted?","Bisa. Hapus dokumen atau riwayat percakapan dari ruang kerja kapan saja, atau hapus akun beserta semua isinya dari halaman Akun.":"Yes. Delete documents or chat history from the workspace at any time, or delete your account and everything in it from the Account page.",
+"Siap memulai?":"Ready to start?","Jadikan dokumen rumit lebih mudah dipahami.":"Make complex documents easier to understand.","Buka ruang kerja":"Open workspace",
+"Perjanjian Sewa Rumah":"Residential Lease Agreement",
+"dokumen":"documents","bagian perlu ditinjau":"parts to review","pertanyaan dijawab":"questions answered","Dokumen":"Documents","Riwayat percakapan":"Chat history","Kirim dokumen":"Send a document","Tarik berkas ke sini, atau":"Drop files here, or","Pilih berkas":"Choose files",
+"PDF, DOCX, TXT, atau foto (PNG, JPG, WEBP). Maksimal 10 MB per berkas; kamu bisa memilih atau menarik beberapa berkas sekaligus. Foto dan PDF hasil pindai dibaca maksimal 8 halaman pertama, oleh AI atau di server saja (kamu yang memilih). Dokumen tidak dikirim ke AI tanpa persetujuanmu. Hindari dokumen sensitif.":"PDF, DOCX, TXT, or photos (PNG, JPG, WEBP). Up to 10 MB per file; you can choose or drop several files at once. Photos and scanned PDFs are read up to the first 8 pages, by AI or on the server only (your choice). Documents are not sent to the AI without your consent. Avoid sensitive documents.",
+"Lihat privasi":"See privacy","Dokumen saya":"My documents","Cari dokumen":"Search documents","Cari nama atau isi dokumen…":"Search by name or content…","Buka":"Open","Ubah nama":"Rename","Hapus":"Delete","Hapus riwayat":"Clear history","Kamu":"You","Tanpa dokumen":"No document","percakapan lama":"old chat",
+"Belum ada dokumen":"No documents yet","Belum ada dokumen.":"No documents yet.","Kirim berkas di sebelah, atau mulai dari contoh.":"Send a file on the left, or start from a sample.","Belum ada percakapan":"No conversations yet","Buka dokumen lalu tekan Tanya dokumen.":"Open a document, then press Ask the document.","Belum ada riwayat.":"No history yet.","Belum ada pengguna.":"No users yet.",
+"Kembali ke ruang kerja":"Back to workspace","Unduh PDF analisis":"Download analysis PDF","Hapus dokumen":"Delete document","Isi dokumen":"Document content","Perlu ditinjau":"Needs review","Hasil analisis":"Analysis","Ringkasan dasar sementara. Konfirmasi dulu sebelum teks dokumen dikirim ke AI.":"Temporary basic summary. Confirm first before the document text is sent to the AI.","Poin penting":"Key points","Pilih untuk melihat kalimatnya di dokumen.":"Select one to see its sentence in the document.","Rujukan hukum resmi":"Official legal references","Rujukan hukum resmi dicari setelah analisis AI disetujui.":"Official legal references are searched after you approve the AI analysis.","Perlu ditanyakan":"Questions to ask","Tidak ditemukan":"None found","Dianalisis AI":"Analysed by AI","Ringkasan dasar":"Basic summary",
+"AI sedang membaca dokumen…":"The AI is reading the document…","Coba lagi":"Try again","Dibuat AI dari isi dokumen.":"Made by AI from the document content.","Analisis ulang":"Analyse again",
+"Dokumen ini panjang: analisis AI memakai sekitar 32 ribu karakter pertama. Untuk bagian lain, tanyakan langsung lewat chat.":"This document is long: the AI analysis uses roughly the first 32 thousand characters. For other parts, ask directly in the chat.",
+"Penjelasan AI di bawah disusun dari sumber resmi yang tercantum. Isi tiap pasal belum dicek otomatis, jadi buka sumbernya sebelum mengandalkannya.":"The AI explanation below is based on the official sources listed. Each article's content has not been checked automatically, so open the sources before relying on it.",
+"Hanya tautan dari situs resmi pemerintah atau lembaga peradilan yang ditampilkan. Baca sumbernya untuk memastikan peraturan masih berlaku.":"Only links from official government or court websites are shown. Read the sources to make sure the regulation is still in force.",
+"Ini penapisan awal AI, bukan kesimpulan hukum. Klausul yang ditandai adalah hal yang mungkin perlu ditinjau, bukan pasti bermasalah. Periksa kutipan dan sumber resmi; untuk keputusan penting, konsultasikan dengan ahlinya.":"This is an initial AI screening, not a legal conclusion. Marked clauses may need reviewing; they are not necessarily problems. Check the quotes and official sources; for important decisions, consult an expert.",
+"Tanya tentang dokumen ini":"Ask about this document","Tanya dokumen":"Ask the document","Tanya dokumen ini":"Ask this document","Tutup chat":"Close chat",
+"Tanyakan isi dokumen atau ngobrol langsung dengan AI. Jawaban dari dokumen disertai kutipan sumbernya; penjelasan umum diberi tanda terpisah.":"Ask about the document or chat with the AI. Answers from the document include a source quote; general explanations are marked separately.",
+"Pertanyaan tentang dokumen ini":"Question about this document","Kirim":"Send","AI sedang menyiapkan jawaban":"The AI is preparing an answer","AI sedang menjawab":"The AI is answering",
+"Dari isi dokumen":"From the document","Dokumen + penjelasan umum AI":"Document + general AI explanation","Penjelasan umum AI, bukan isi dokumen":"General AI explanation, not from the document","Informasi di dokumen tidak cukup":"Not enough information in the document","Kutipan tidak ditemukan di dokumen, periksa sendiri":"Quote not found in the document, check it yourself",
+"Nomor peraturan atau pasal hukum di jawaban ini berasal dari pengetahuan umum AI dan belum dicek ke sumber resmi. Pastikan lewat peraturan.go.id atau ahli hukum.":"Regulation or legal article numbers in this answer come from the AI's general knowledge and have not been checked against official sources. Confirm them at peraturan.go.id or with a legal expert.",
+"Analisis dengan AI?":"Analyse with AI?","Teks dokumen akan diproses oleh AI untuk membuat analisis dan mencari rujukan hukum. Hindari dokumen rahasia.":"The document text will be processed by AI to create the analysis and look for legal references. Avoid confidential documents.","Jangan tanya lagi di perangkat ini":"Don't ask again on this device","Batal":"Cancel","Analisis":"Analyse","Lanjutkan":"Continue","Simpan":"Save","Selesai":"Done","Salin":"Copy","Tersalin":"Copied",
+"Kirim ke AI?":"Send to AI?","Pertanyaan, 20 pesan terakhir dalam percakapan ini, dan bagian dokumen yang relevan akan dikirim ke layanan AI eksternal.":"The question, the last 20 messages in this chat, and the relevant parts of the document will be sent to an external AI service.",
+"Ada foto atau PDF hasil pindai":"There is a photo or scanned PDF","Pilih cara membacanya. Pilihan ini dipakai untuk semua berkas dalam unggahan ini.":"Choose how to read it. This choice applies to every file in this upload.","Baca dengan AI":"Read with AI","Lebih akurat. Gambar dikirim ke layanan AI eksternal, jadi hindari dokumen sensitif.":"More accurate. The image is sent to an external AI service, so avoid sensitive documents.","Baca di server":"Read on the server","Gambar tidak keluar dari server ini, tetapi hasilnya mungkin kurang akurat.":"The image never leaves this server, but the result may be less accurate.",
+"Ganti nama dokumen":"Rename document","Nama dokumen diperbarui":"Document name updated","Nama gagal diubah":"The name could not be changed","Hapus dokumen ini?":"Delete this document?","Dokumen beserta riwayat tanya jawabnya akan dihapus. Tindakan ini tidak bisa dibatalkan.":"The document and its Q&A history will be deleted. This cannot be undone.","Dokumen dihapus":"Document deleted","Dokumen gagal dihapus":"The document could not be deleted",
+"Hapus semua riwayat?":"Clear all history?","Semua percakapan di semua dokumen akan dihapus. Tindakan ini tidak bisa dibatalkan.":"All conversations in all documents will be deleted. This cannot be undone.","Riwayat dihapus":"History cleared","Riwayat gagal dihapus. Coba lagi.":"The history could not be cleared. Try again.",
+"Menyiapkan PDF…":"Preparing the PDF…","PDF gagal dibuat":"The PDF could not be created","PDF siap diunduh":"The PDF is ready to download","Masuk dulu untuk menyimpan dokumen contoh":"Sign in first to save the sample document","Dasbor ini khusus pemilik":"This dashboard is for the owner only",
+"Memproses dokumen":"Processing the document","Membaca teks":"Reading the text","Memecah kalimat":"Splitting sentences","Mencari bagian penting":"Finding what matters","Menyusun ringkasan":"Writing the summary","Sedang membaca, mohon tunggu":"Reading, please wait",
+"Antre":"Queued","Diproses":"Processing","Berhasil":"Done","Gagal":"Failed","Menunggu giliran":"Waiting","Membaca berkas…":"Reading the file…","Membaca dengan AI…":"Reading with AI…","Membaca di server…":"Reading on the server…","Menyimpan…":"Saving…","Tersimpan di Dokumen saya.":"Saved in My documents.","Server tidak terhubung.":"The server is not connected.","Berkas gagal diproses.":"The file could not be processed.","Berkas gagal dibaca.":"The file could not be read.","Dokumen gagal disimpan.":"The document could not be saved.","Berkas kosong.":"The file is empty.","Format .doc versi lama belum didukung. Simpan ulang sebagai DOCX atau PDF.":"The old .doc format is not supported. Save it again as DOCX or PDF.","Dokumen selesai dibaca":"The document has been read","Dokumen selesai dijelaskan":"The document has been explained","Gagal menyimpan dokumen":"Could not save the document","Gagal memuat data akun":"Could not load account data","Tidak ada berkas yang terbaca. Coba tombol Pilih berkas.":"No file could be read. Try the Choose files button.","Jatuhkan berkas di kotak Kirim dokumen":"Drop files in the Send a document box","Tempel teks minimal 30 karakter":"Paste at least 30 characters of text","Pencarian gagal":"Search failed",
+"Persetujuan AI":"AI consent","Tanya dulu sebelum mengirim teks dokumen atau pertanyaan ke layanan AI":"Ask first before sending document text or questions to the AI service","Berlaku di perangkat ini.":"Applies on this device.","Persetujuan akan ditanyakan lagi":"Consent will be asked again","Tidak akan ditanyakan lagi di perangkat ini":"Won't be asked again on this device",
+"Ganti kata sandi":"Change password","Masukkan kata sandi saat ini, lalu kata sandi baru dua kali. Lupa kata sandi? Keluar, lalu pilih “Lupa kata sandi?” di halaman masuk untuk menerima kode OTP lewat email.":"Enter your current password, then the new password twice. Forgot your password? Sign out, then choose “Forgot password?” on the sign-in page to receive an OTP code by email.","Kata sandi saat ini":"Current password","Kata sandi baru":"New password","Konfirmasi kata sandi baru":"Confirm new password","Simpan kata sandi baru":"Save new password","Kata sandi berhasil diganti":"Password changed","Masukkan kata sandi saat ini.":"Enter your current password.",
+"Hapus akun":"Delete account","Akun pemilik dilindungi dan tidak dapat dihapus dari halaman ini.":"The owner account is protected and cannot be deleted from this page.","Akun, semua dokumen, hasil analisis, dan riwayat percakapanmu akan dihapus permanen. Tindakan ini tidak bisa dibatalkan.":"Your account, all documents, analysis results, and chat history will be deleted permanently. This cannot be undone.","Saya mengerti bahwa semua dokumen dan riwayat akun ini akan terhapus permanen.":"I understand that all documents and history in this account will be deleted permanently.","Hapus akun permanen":"Delete account permanently","Akun dan datanya dihapus":"The account and its data were deleted","Pemilik":"Owner","PEMILIK":"OWNER","pertanyaan":"questions","Hapus akun ini?":"Delete this account?",
+"Kembali":"Back","Yang disimpan":"What is stored","Alamat email, kata sandi dalam bentuk hash (tidak bisa dibaca kembali), teks dokumen, dan riwayat percakapan disimpan. Berkas aslinya tidak disimpan, hanya teks hasil pembacaannya.":"Your email address, your password as a hash (it cannot be read back), document text, and chat history are stored. The original file is not kept, only the text read from it.",
+"Yang dikirim ke pihak lain":"What is sent to others","Teks dokumen, foto, dan PDF scan dikirim ke layanan AI eksternal hanya setelah kamu menyetujuinya, supaya AI bisa membaca dan menjawab. Kalau kamu menolak, foto dan PDF scan dibaca di server ini saja.":"Document text, photos, and scanned PDFs are sent to an external AI service only after you agree, so the AI can read and answer. If you decline, photos and scanned PDFs are read on this server only.",
+"Siapa yang bisa melihat":"Who can see it","Dokumenmu terpisah dari pengguna lain. Pemilik situs ini dapat melihat dan menghapus akun, dokumen, serta riwayat melalui dasbor pemilik.":"Your documents are separate from other users. The owner of this site can view and delete accounts, documents, and history through the owner dashboard.",
+"Menghapus data":"Deleting data","Hapus dokumen dan riwayat dari ruang kerja kapan saja. Akun beserta semua dokumen dan riwayatnya bisa dihapus sendiri dari halaman Akun.":"Delete documents and history from the workspace at any time. You can delete your account with all its documents and history yourself from the Account page.",
+"Penting":"Important","Penjelas Dokumen membantu memahami dokumen, bukan pengganti nasihat ahli. Jangan mengunggah dokumen rahasia, data pribadi orang lain, atau dokumen keuangan dan identitas asli.":"Penjelas Dokumen helps you understand documents; it does not replace expert advice. Do not upload confidential documents, other people's personal data, or original financial and identity documents.",
+"Syarat penggunaan":"Terms of use","Layanan":"Service","Penjelas Dokumen membantu membaca, merangkum, dan menandai bagian dokumen, lalu menjawab pertanyaan berdasarkan isinya. Layanan diberikan apa adanya dan bisa berubah sewaktu-waktu.":"Penjelas Dokumen helps read, summarize, and mark parts of documents, then answers questions based on their content. The service is provided as is and may change at any time.",
+"Satu akun untuk satu orang. Jaga kerahasiaan kata sandimu. Kamu bertanggung jawab atas aktivitas di akunmu.":"One account per person. Keep your password secret. You are responsible for activity in your account.",
+"Isi yang kamu unggah":"What you upload","Unggah hanya dokumen yang boleh kamu gunakan. Jangan mengunggah data pribadi orang lain, dokumen rahasia, atau dokumen identitas dan keuangan asli.":"Upload only documents you are allowed to use. Do not upload other people's personal data, confidential documents, or original identity and financial documents.",
+"Batas pemakaian":"Usage limits","Setiap akun dibatasi 100 permintaan AI per hari, 10 MB per berkas, dan 8 halaman pertama untuk foto atau PDF hasil pindai. Jangan memakai layanan untuk mengganggu atau membebani sistem.":"Each account is limited to 100 AI requests per day, 10 MB per file, and the first 8 pages of photos or scanned PDFs. Do not use the service to disrupt or overload the system.",
+"Bukan nasihat profesional":"Not professional advice","Hasil analisis dan jawaban AI bisa keliru. Periksa kutipan sumbernya. Untuk keputusan hukum, keuangan, atau medis, konsultasikan dengan ahlinya.":"AI analysis and answers can be wrong. Check the source quotes. For legal, financial, or medical decisions, consult an expert.",
+"Penghapusan":"Deletion","Kamu bisa menghapus dokumen, riwayat, atau akunmu kapan saja. Pemilik situs dapat menghapus akun yang melanggar syarat ini.":"You can delete your documents, history, or account at any time. The site owner may delete accounts that break these terms.",
+"Dengan memakai Penjelas Dokumen, kamu menyetujui syarat ini dan":"By using Penjelas Dokumen, you agree to these terms and the","kebijakan privasi":"privacy policy",
+"Kelola pengguna dan data yang tersimpan di platform.":"Manage users and the data stored on the platform.","Pengaturan AI":"AI settings","Kunci API":"API key","Tempel kunci API di sini":"Paste the API key here","Kunci disimpan dengan aman dan tidak ditampilkan kembali. Teks dokumen hanya dikirim setelah pengguna menyetujuinya.":"The key is stored securely and never shown again. Document text is only sent after the user agrees.","Simpan pengaturan AI":"Save AI settings","Pengaturan AI berhasil disimpan":"AI settings saved","Kunci API gagal disimpan":"The API key could not be saved","Memuat data…":"Loading data…","Akun terdaftar":"Registered accounts","Dokumen tersimpan":"Stored documents","Pesan tersimpan":"Stored messages","Pengguna":"Users","Semua dokumen":"All documents","maks. 200 terbaru":"latest 200 max","Pengguna:":"User:","Atur ulang kata sandi":"Reset password","Buat kata sandi sementara?":"Create a temporary password?","Kata sandi lama pengguna ini akan diganti dan tidak bisa dipulihkan.":"This user's old password will be replaced and cannot be restored.","Buat kata sandi":"Create password","Kata sandi sementara":"Temporary password","Kata sandi berhasil diatur ulang":"Password reset","Akun beserta semua dokumen dan riwayat percakapannya akan dihapus. Tindakan ini tidak bisa dibatalkan.":"The account and all its documents and chat history will be deleted. This cannot be undone.","Dokumen pengguna ini akan dihapus permanen.":"This user's document will be deleted permanently.","Tidak dapat membuka dashboard":"Cannot open the dashboard","Akun dihapus":"Account deleted",
+"Alamat email":"Email address","Kata sandi":"Password","Lihat":"Show","Sembunyi":"Hide","Lupa kata sandi?":"Forgot password?","Minimal 8 karakter. Kode OTP akan dikirim ke email ini untuk mengaktifkan akun.":"At least 8 characters. An OTP code will be sent to this email to activate the account.","Lupa kata sandi":"Forgot password","Masukkan email akunmu. Jika terdaftar, kami kirim kode OTP untuk membuat kata sandi baru.":"Enter your account email. If it is registered, we will send an OTP code to create a new password.","Kirim kode OTP":"Send OTP code","Verifikasi email":"Verify email","Masukkan 6 digit kode OTP yang dikirim ke":"Enter the 6-digit OTP code sent to",". Kode berlaku 10 menit dan hanya bisa dipakai sekali.":". The code is valid for 10 minutes and can be used only once.","Kode OTP":"OTP code","Kirim ulang kode":"Resend code","Verifikasi":"Verify","Masukkan kode OTP":"Enter the OTP code","Ganti email":"Change email","Kata sandi baru untuk":"New password for","Buat kata sandi baru untuk":"Create a new password for",", lalu masuk menggunakan kata sandi tersebut.":", then sign in with that password.","Minimal 8 karakter.":"At least 8 characters.","Simpan kata sandi":"Save password",
+"Format alamat email tidak valid.":"The email address format is not valid.","Kata sandi minimal 8 karakter.":"The password must be at least 8 characters.","Kata sandi baru minimal 8 karakter.":"The new password must be at least 8 characters.","Konfirmasi kata sandi baru tidak cocok.":"The new password confirmation does not match.","Masukkan 6 digit kode OTP.":"Enter the 6-digit OTP code.","Kode OTP tidak dapat diperiksa.":"The OTP code could not be checked.","Email terverifikasi. Akunmu sudah aktif.":"Email verified. Your account is active.","Kode tidak dapat dikirim.":"The code could not be sent.","Kata sandi gagal disimpan.":"The password could not be saved.","Kata sandi berhasil diganti. Silakan masuk dengan kata sandi baru.":"Password changed. Please sign in with the new password.","Akun tidak dapat dibuat.":"The account could not be created.","Tidak bisa masuk.":"Could not sign in.","Berhasil masuk":"Signed in","Server tidak terhubung. Coba lagi beberapa saat.":"The server is not connected. Try again in a moment.","Server tidak terhubung":"The server is not connected","Server tidak terhubung. Periksa koneksi lalu tanyakan lagi.":"The server is not connected. Check the connection and ask again.","Kode OTP baru sudah dikirim. Kode sebelumnya tidak berlaku lagi.":"A new OTP code has been sent. The previous code no longer works.","Persetujuan AI belum diberikan.":"AI consent has not been given.","Analisis AI gagal":"The AI analysis failed","AI tidak dapat menjawab":"The AI cannot answer","Jeda demo":"Pause demo","Putar demo":"Play demo","Pilih pertanyaan di bawah.":"Pick a question below.",
+"Rendah":"Low","Sedang":"Medium","Tinggi":"High","tidak ada":"none","Sumber":"Source","Ringkasan belum tersedia.":"No summary yet.","Klausul yang perlu ditinjau":"Clauses to review","Hal yang perlu diperhatikan":"Things to note",
+"Sumber hukum resmi yang mendukung belum ditemukan, jadi rujukan belum tersedia. AI tidak menebak nomor pasal atau judul peraturan.":"No supporting official legal source was found, so references are not available yet. The AI does not guess article numbers or regulation titles.","Pencarian sumber hukum resmi belum berhasil, jadi rujukan belum tersedia. Klausul tetap ditandai sebagai bahan tinjauan, tanpa menebak pasal.":"The search for official legal sources did not succeed, so references are not available yet. Clauses are still marked for review, without guessing articles.","Penelusuran sumber hukum resmi hanya tersedia dengan layanan AI Gemini. Rujukan belum tersedia.":"Searching official legal sources is only available with the Gemini AI service. References are not available yet.","Rujukan hukum resmi belum tersedia. AI tidak menebak nomor pasal atau judul peraturan.":"Official legal references are not available yet. The AI does not guess article numbers or regulation titles.",
+"Ganti bahasa ke English":"Switch language to Bahasa Indonesia","Sumber resmi":"Official sources"
+});
+EN_RE.push(
+[/^Pasal (\d+)$/,"Article $1"],
+[/^Prioritas tinjauan: (Rendah|Sedang|Tinggi)$/,(m,l)=>"Review priority: "+({Rendah:"Low",Sedang:"Medium",Tinggi:"High"})[l]],
+[/^(.+): (\d+) bagian$/,(m,a,n)=>tr(a)+": "+n+" parts"],[/^(.+): tidak ada$/,(m,a)=>tr(a)+": none"],
+[/^(\d+) perlu ditinjau$/,"$1 to review"],[/^Skor (\d+)$/,"Score $1"],[/^Skor risiko (\d+)\/100$/,"Risk score $1/100"],[/^(\d+) kalimat$/,"$1 sentences"],[/^(\d+) bagian disorot$/,"$1 highlighted"],[/^(\d+) pertanyaan$/,"$1 questions"],
+[/^Buka (.+)$/,"Open $1"],[/^(Kamu|AI) · (.+)$/,(m,w,r)=>(w==="Kamu"?"You":"AI")+" · "+r.replace("Tanpa dokumen","No document").replace("percakapan lama","old chat")],
+[/^Bergabung (.+) · (\d+) dokumen · (\d+) pesan$/,"Joined $1 · $2 documents · $3 messages"],
+[/^Kirim ulang kode \((\d+) (detik|menit)\)$/,(m,n,u)=>`Resend code (${n} ${u==="detik"?"seconds":"minutes"})`],
+[/^(\d+) dari (\d+) berkas berhasil( · sedang memproses…)?$/,(m,a,b,c)=>`${a} of ${b} files succeeded${c?" · processing…":""}`],
+[/^(\d+) berkas berhasil diunggah$/,"$1 files uploaded"],[/^(\d+) dari (\d+) berkas berhasil diunggah$/,"$1 of $2 files uploaded"],
+[/^Tersimpan\. Hanya (\d+) halaman pertama dibaca; (\d+) halaman lainnya tidak diproses\.$/,"Saved. Only the first $1 pages were read; the other $2 pages were not processed."],
+[/^Ukuran (.+) melebihi batas (\d+) MB\.$/,"Size $1 exceeds the $2 MB limit."],[/^Format belum didukung\. Gunakan (.+)\.$/,(m,f)=>"Format not supported. Use "+f.replace(" atau "," or ")+"."],
+[/^AI belum bisa menjawab: (.+)$/s,"The AI cannot answer yet: $1"],[/^AI belum tersedia: (.+)$/s,"AI not available: $1"],
+[/^Salin dan sampaikan ke (.+)\. Kata sandi ini tidak akan ditampilkan lagi\.$/,"Copy it and give it to $1. This password will not be shown again."],
+[/^Tidak ada dokumen yang cocok dengan “(.+)”\.$/,"No documents match “$1”."]
+);
+
+const SAMPLE_ID="PERJANJIAN SEWA RUMAH. Pasal 1: Sewa sebesar Rp2.000.000 per bulan dibayar paling lambat tanggal 5. Pasal 2: Uang jaminan Rp4.000.000 tidak dapat dikembalikan jika penyewa berhenti sebelum masa sewa berakhir. Pasal 3: Keterlambatan pembayaran dikenakan denda 2% per hari dari nilai sewa. Pasal 4: Pemilik berhak menaikkan harga sewa kapan saja dengan pemberitahuan 7 hari. Pasal 5: Masa sewa 12 bulan dan diperpanjang otomatis jika tidak ada pemberitahuan 30 hari sebelumnya.";
+const SAMPLE2_ID="LAPORAN PENJUALAN KUARTAL 3. Penjualan naik 12% dibanding kuartal 2 menjadi Rp480 juta. Biaya operasional turun 5% karena efisiensi pengiriman. Target kuartal 4 adalah Rp520 juta dan harus dicapai sebelum 31 Desember. Pelanggan baru bertambah 140 orang, sebagian besar dari media sosial. Kesimpulan: strategi promosi digital efektif dan perlu dilanjutkan.";
+const SAMPLE_EN="RESIDENTIAL LEASE AGREEMENT. Article 1: Rent of Rp2,000,000 per month is due no later than the 5th. Article 2: The Rp4,000,000 deposit is non-refundable if the tenant leaves before the lease ends. Article 3: Late payment incurs a penalty of 2% per day of the rent. Article 4: The owner may raise the rent at any time with 7 days notice. Article 5: The lease runs for 12 months and renews automatically unless notice is given 30 days before.";
+const SAMPLE2_EN="Q3 SALES REPORT. Sales rose 12% from Q2 to Rp480 million. Operating costs fell 5% thanks to more efficient shipping. The Q4 target is Rp520 million and must be reached before 31 December. New customers grew by 140 people, mostly from social media. Conclusion: digital promotion works and should continue.";
+const L=(id,en)=>LANG==="en"?en:id;
+let SAMPLE,SAMPLE2,DISC;
+function langData(){SAMPLE=L(SAMPLE_ID,SAMPLE_EN);SAMPLE2=L(SAMPLE2_ID,SAMPLE2_EN);DISC=L("Catatan: penjelasan ini dibuat otomatis dan perlu diperiksa kembali. Untuk keputusan penting, konsultasikan dengan ahlinya.","Note: this explanation is generated automatically and should be checked. For important decisions, consult an expert.")}
+langData();
 const MAX_MB=10,MAX_OCR=8,FILE_RE=/\.(pdf|docx|txt|png|jpe?g|webp)$/i,FORMATS="PDF, DOCX, TXT, PNG, JPG, atau WEBP";
 const BASIS={dokumen:"Dari isi dokumen",campuran:"Dokumen + penjelasan umum AI",umum:"Penjelasan umum AI, bukan isi dokumen",tidak_cukup:"Informasi di dokumen tidak cukup",belum_terverifikasi:"Kutipan tidak ditemukan di dokumen, periksa sendiri"};
 /* Nomor peraturan dalam jawaban yang bukan dari dokumen belum dicek ke sumber resmi. */
@@ -882,16 +1220,40 @@ function dlg(o){return new Promise(done=>{const back=document.activeElement,w=do
 function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),2200)}
 const applyTheme=()=>{if(S.theme)document.documentElement.dataset.theme=S.theme;else delete document.documentElement.dataset.theme};
 const sents=t=>t.split(/(?<=\.)\s+/).filter(s=>s.trim().length>8);
-const pasal=s=>{const m=(s||"").match(/Pasal\s*(\d+)/i);return m?"Pasal "+m[1]:"Sumber"},clean=s=>s.replace(/^Pasal\s*\d+:\s*/i,"");
-function summarize(ss){const k=/pasal|perjanjian|kontrak|sewa|cicilan/i.test(ss.join(" ")),lab=i=>(k?pasal(ss[i])+": ":"")+clean(ss[i]),pick=(re,n)=>ss.map((s,i)=>re.test(s)?i:-1).filter(i=>i>=0).slice(0,n);
- let pi=pick(/Rp|\d+\s*%|\d+\s*(hari|bulan|tahun|orang)/i,4);if(!pi.length)pi=[0,1,2].filter(i=>i<ss.length);
- const ri=k?pick(/denda|otomatis|tidak dapat dikembalikan|kapan saja|sanksi|hangus|tanpa/i,4):pick(/penting|harus|wajib|tenggat|batas|sebelum|kesimpulan|syarat|target/i,4);
- return{kind:k?"kontrak":"umum",lbl:k?"Klausul yang perlu ditinjau":"Hal yang perlu diperhatikan",ico:k?"⚠️":"📌",ring:ss.slice(0,2).map(clean).join(" ").slice(0,220),poin:pi.map(lab),risk:ri.map(lab),hi:ri,score:k?Math.min(100,ri.length*22+10):0,
- tanya:k?["Apa yang terjadi jika saya berhenti sebelum masa kontrak habis?","Bisakah ketentuan diubah sepihak?","Bagaimana cara mengakhiri kontrak dengan benar?"]:["Apa kesimpulan utama dokumen ini?","Apa saja angka atau data pentingnya?","Adakah tenggat atau langkah lanjutan?"]}}
-function answer(d,q){if(/kesimpulan|ringkas|intinya|tentang apa|isi dokumen/i.test(q))return{t:d.sum.ring+"\n\n"+DISC,i:-1};
+const QTOPIC=[
+ [/denda|sanksi|penalti|penalty|late fee|fine/i,"Berapa dendanya dan kapan berlaku?","How much is the penalty and when does it apply?"],
+ [/jatuh tempo|paling lambat|batas waktu|tenggat|deadline|due (date|no later)|no later than/i,"Kapan batas waktunya?","When is the deadline?"],
+ [/invoice|faktur|tagihan|bill/i,"Berapa total tagihannya?","What is the total amount billed?"],
+ [/uang jaminan|deposit|uang muka|down payment/i,"Apakah uang jaminannya bisa kembali?","Can the deposit be refunded?"],
+ [/diperpanjang|perpanjangan|renew/i,"Bagaimana aturan perpanjangannya?","How does the renewal work?"],
+ [/berhenti|pemutusan|mengakhiri|pembatalan|dibatalkan|terminasi|terminat|cancel|leaves? before/i,"Apa akibatnya kalau berhenti lebih awal?","What happens if I stop early?"],
+ [/adendum|amandemen|addendum|amendment/i,"Apa saja yang perlu masuk adendum?","What should go into an addendum?"],
+ [/menaikkan|kenaikan|penyesuaian harga|sepihak|raise|increase|unilateral/i,"Bisakah ketentuannya diubah sepihak?","Can the terms be changed by one side?"],
+ [/rahasia|confidential/i,"Apa saja yang wajib dirahasiakan?","What must be kept confidential?"],
+ [/garansi|cacat|warranty|defect/i,"Apa yang ditanggung garansinya?","What does the warranty cover?"],
+ [/gaji|upah|honor|imbalan|salary|wage|fee/i,"Berapa imbalan yang diterima?","How much is the payment received?"],
+ [/sengketa|arbitrase|pengadilan|dispute|arbitration|court/i,"Bagaimana jika terjadi sengketa?","What happens in a dispute?"],
+ [/kesimpulan|disimpulkan|temuan|conclusion|finding/i,"Apa temuan utamanya?","What is the main finding?"],
+ [/metode|metodologi|responden|sampel|method|respondent|sample/i,"Metode apa yang dipakai?","What method was used?"],
+ [/saran|rekomendasi|recommend|suggest/i,"Apa rekomendasinya?","What are the recommendations?"],
+ [/target|capaian|kuartal|meningkat|menurun|quarter|rose|fell|increase|decrease/i,"Bagaimana capaian dibanding targetnya?","How do the results compare with the target?"],
+ [/Rp\s?\d|\$\s?\d|USD/i,"Berapa saja biaya yang disebut?","What costs are mentioned?"]];
+function suggestQs(d){const t=(d.sents||[]).join(" "),out=[],s=d.sum||{},first=(s.hi||[])[0],p=first!=null?pasal(d.sents[first]||""):"";
+ if(/^(Pasal|Article) \d/.test(p))out.push(L(`Apa maksud ${p}?`,`What does ${p} mean?`));
+ QTOPIC.forEach(([re,qi,qe])=>{const q=L(qi,qe);if(re.test(t)&&!out.includes(q))out.push(q)});
+ for(const q of L(["Apa inti dokumen ini?","Siapa saja pihak yang terlibat?","Apa yang perlu saya perhatikan?"],["What is this document about?","Who are the parties involved?","What should I pay attention to?"]))if(out.length<3&&!out.includes(q))out.push(q);
+ const asked=new Set((d.log||S.log||[]).filter(m=>m.r==="u"&&(m.doc==null||m.doc===d.id)).map(m=>String(m.t||"").trim().toLowerCase()));
+ return out.filter(q=>!asked.has(q.toLowerCase())).slice(0,4)}
+const pasal=s=>{const m=(s||"").match(/(?:Pasal|Article|Clause)\s*(\d+)/i);return m?L("Pasal ","Article ")+m[1]:L("Sumber","Source")},clean=s=>s.replace(/^(?:Pasal|Article|Clause)\s*\d+:\s*/i,"");
+function summarize(ss){const k=/pasal|perjanjian|kontrak|sewa|cicilan|\barticle\b|agreement|contract|\blease\b|installment/i.test(ss.join(" ")),lab=i=>(k?pasal(ss[i])+": ":"")+clean(ss[i]),pick=(re,n)=>ss.map((s,i)=>re.test(s)?i:-1).filter(i=>i>=0).slice(0,n);
+ let pi=pick(/Rp|\$|\d+\s*%|\d+\s*(hari|bulan|tahun|orang|days?|months?|years?|people)/i,4);if(!pi.length)pi=[0,1,2].filter(i=>i<ss.length);
+ const ri=k?pick(/denda|otomatis|tidak dapat dikembalikan|kapan saja|sanksi|hangus|tanpa|penalty|automatic|non-refundable|at any time|sanction|forfeit|without/i,4):pick(/penting|harus|wajib|tenggat|batas|sebelum|kesimpulan|syarat|target|important|must|required|deadline|limit|before|conclusion|condition/i,4);
+ return{kind:k?"kontrak":"umum",lbl:k?L("Klausul yang perlu ditinjau","Clauses to review"):L("Hal yang perlu diperhatikan","Things to note"),ico:k?"⚠️":"📌",ring:ss.slice(0,2).map(clean).join(" ").slice(0,220),poin:pi.map(lab),risk:ri.map(lab),hi:ri,score:k?Math.min(100,ri.length*22+10):0,
+ tanya:k?L(["Apa yang terjadi jika saya berhenti sebelum masa kontrak habis?","Bisakah ketentuan diubah sepihak?","Bagaimana cara mengakhiri kontrak dengan benar?"],["What happens if I stop before the contract ends?","Can the terms be changed by one side?","How do I end the contract properly?"]):L(["Apa kesimpulan utama dokumen ini?","Apa saja angka atau data pentingnya?","Adakah tenggat atau langkah lanjutan?"],["What is the main conclusion of this document?","What are the important numbers or data?","Are there deadlines or next steps?"])}}
+function answer(d,q){if(/kesimpulan|ringkas|intinya|tentang apa|isi dokumen|summary|summari[sz]e|conclusion|main point|about/i.test(q))return{t:d.sum.ring+"\n\n"+DISC,i:-1};
  const w=q.toLowerCase().match(/\w{4,}/g)||[];let bi=-1,bs=0;
  d.sents.forEach((s,i)=>{const l=s.toLowerCase();let c=0;w.forEach(x=>{if(l.includes(x.slice(0,5)))c++});if(c>bs){bs=c;bi=i}});
- return bs?{t:(/Pasal/i.test(d.sents[bi])?"Menurut "+pasal(d.sents[bi])+": ":"Menurut dokumen: ")+clean(d.sents[bi])+"\n\n"+DISC,i:bi}:{t:"Informasi itu tidak ditemukan di dokumen ini.\n\n"+DISC,i:-1}}
+ return bs?{t:(/Pasal|Article|Clause/i.test(d.sents[bi])?L("Menurut ","According to ")+pasal(d.sents[bi])+": ":L("Menurut dokumen: ","According to the document: "))+clean(d.sents[bi])+"\n\n"+DISC,i:bi}:{t:L("Informasi itu tidak ditemukan di dokumen ini.","That information is not in this document.")+"\n\n"+DISC,i:-1}}
 const log=(doc,src,r,t,i,nw,b)=>S.log.push({id:Date.now()+Math.random(),doc,src,r,t,i:i??-1,nw:!!nw,...(b?{b}:{})});
 function proc(done){const o=document.createElement("div");o.id="proc";o.innerHTML=`<div class="pbox"><b>Memproses dokumen</b><ul>${ST.map(s=>`<li><span>${s}</span></li>`).join("")}</ul><div class="bar2"><i></i></div></div>`;document.body.appendChild(o);
  const li=o.querySelectorAll("li"),bar=o.querySelector(".bar2 i");let i=0;const step=()=>{if(i>0)li[i-1].className="ok";if(i<li.length){li[i].className="on";bar.style.transform=`scaleX(${(i+1)/li.length})`;i++;setTimeout(step,reduce?40:380)}else setTimeout(()=>{vt(()=>{o.remove();done()})},reduce?0:250)};step()}
@@ -954,33 +1316,60 @@ const makeDoc=t=>{const ss=sents(t);return{sents:ss,sum:summarize(ss)}};
 const paperBody=(d,pre,cited)=>{let k=0;return d.sents.map((x,i)=>{const h=d.sum.hi.includes(i);return`<span id="${pre}${i}" class="${h?"mk":"plain"}${i===cited?" cited":""}"${h?` style="--k:${k++}"`:""}>${esc(x)} </span>`}).join("")};
 const tabBtn=(act,name,on)=>`<button class="tab ${on?"on":""}" data-act="${act}">${name}${on?'<i class="tab-i"></i>':""}</button>`;
 const MK=["#ffe14d","#ff5fa2","#39e58c","#ff7a1f","#38c6ff"];
-const SHEETS=[["Kontrak","Perjanjian Sewa Rumah","Pasal 3: Keterlambatan pembayaran dikenakan","denda 2% per hari","dari nilai sewa."],["Laporan","Laporan Penjualan Kuartal 3","Penjualan naik 12% dibanding kuartal 2 menjadi","Rp480 juta","dengan target berikutnya Rp520 juta."],["Jurnal","Jurnal Sistem Informasi","Hasil pengujian menunjukkan","waktu respons turun 18%","setelah kueri diberi indeks."],["Invoice","Invoice Jasa Desain","Total tagihan Rp3.250.000,","jatuh tempo 15 Januari,","dibayar melalui transfer bank."],["Surat","Surat Pemberitahuan","Berkas pendaftaran","wajib diserahkan paling lambat 31 Desember","kepada bagian administrasi."]];
+const SHEETS_ID=[["Kontrak","Perjanjian Sewa Rumah","Pasal 3: Keterlambatan pembayaran dikenakan","denda 2% per hari","dari nilai sewa."],["Laporan","Laporan Penjualan Kuartal 3","Penjualan naik 12% dibanding kuartal 2 menjadi","Rp480 juta","dengan target berikutnya Rp520 juta."],["Jurnal","Jurnal Sistem Informasi","Hasil pengujian menunjukkan","waktu respons turun 18%","setelah kueri diberi indeks."],["Invoice","Invoice Jasa Desain","Total tagihan Rp3.250.000,","jatuh tempo 15 Januari,","dibayar melalui transfer bank."],["Surat","Surat Pemberitahuan","Berkas pendaftaran","wajib diserahkan paling lambat 31 Desember","kepada bagian administrasi."]];
+const SHEETS_EN=[["Contract","Residential Lease Agreement","Article 3: Late payment incurs","a penalty of 2% per day","of the rent."],["Report","Q3 Sales Report","Sales rose 12% from Q2 to","Rp480 million","with a next target of Rp520 million."],["Journal","Information Systems Journal","Test results show","response time fell 18%","after the query was indexed."],["Invoice","Design Services Invoice","Total due Rp3,250,000,","payable by 15 January,","by bank transfer."],["Letter","Notice Letter","Registration files","must be submitted by 31 December","to the administration office."]];
+/* Balok 3D dari enam sisi, dipakai untuk stabilo di pembuka. */
+function prism(cls,Lx,H,D,front=""){const f=(st,c)=>`<i class="pf ${c}" style="${st}"></i>`;return`<div class="pr pr-${cls}" style="--l:${Lx}px;--h:${H}px;--d:${D}px">${f("width:var(--l);height:var(--h);transform:translateZ(calc(var(--d)/2))","f")}${front?`<span class="pr-txt" style="transform:translateZ(calc(var(--d)/2 + .5px))">${front}</span>`:""}${f("width:var(--l);height:var(--h);transform:rotateY(180deg) translateZ(calc(var(--d)/2))","b")}${f("width:var(--l);height:var(--d);top:calc((var(--h) - var(--d))/2);transform:rotateX(90deg) translateZ(calc(var(--h)/2))","t")}${f("width:var(--l);height:var(--d);top:calc((var(--h) - var(--d))/2);transform:rotateX(-90deg) translateZ(calc(var(--h)/2))","u")}${f("width:var(--d);height:var(--h);left:calc((var(--l) - var(--d))/2);transform:rotateY(-90deg) translateZ(calc(var(--l)/2))","s")}${f("width:var(--d);height:var(--h);left:calc((var(--l) - var(--d))/2);transform:rotateY(90deg) translateZ(calc(var(--l)/2))","s")}</div>`}
 const riseH=t=>`<h2 class="rv-words big-h">${t.split(" ").map((w,i)=>`<span class="wd"><span style="--i:${i}">${w}</span></span>`).join(" ")}</h2>`;
 function setKind(n){const d=makeDoc(n===1?SAMPLE:SAMPLE2),s=d.sum,seg=()=>[[1,"Kontrak"],[2,"Laporan"]].map(x=>`<button data-act="kind:${x[0]}" class="${x[0]===n?"on":""}">${x[0]===n?'<i class="ti"></i>':""}<span>${x[1]}</span></button>`).join("");
  const paint=()=>{const w=$("#kind");if(!w)return;w.innerHTML=`<div class="seg">${seg()}</div><div id="kind-out" class="kind-in"><b>${esc(s.lbl)}</b><ul>${s.risk.slice(0,3).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`};
  if($("#kind")&&$("#kind").children.length)morph(paint);else paint()}
-const DQ=["Berapa denda keterlambatan?","Bisakah harga sewa dinaikkan?","Apakah uang jaminan kembali?","Apakah masa sewa diperpanjang otomatis?"];
-function homeHTML(){const D=makeDoc(SAMPLE),s=D.sum,qd="Berapa denda keterlambatan?",qa=answer(D,qd),qn="Berapa biaya parkirnya?",no=answer(D,qn).t.split("\n\n")[0];
+const DQ_ID=["Berapa denda keterlambatan?","Bisakah harga sewa dinaikkan?","Apakah uang jaminan kembali?","Apakah masa sewa diperpanjang otomatis?"],DQ_EN=["How much is the late payment penalty?","Can the rent be raised?","Is the deposit refunded?","Does the lease renew automatically?"];
+function homeHTML(){const D=makeDoc(SAMPLE),s=D.sum,qd=L("Berapa denda keterlambatan?","How much is the late payment penalty?"),qa=answer(D,qd),qn=L("Berapa biaya parkirnya?","How much is the parking fee?"),no=answer(D,qn).t.split("\n\n")[0];
  const words=t=>t.split(" ").map((w,i)=>`<span class="w" style="--i:${i}">${w}</span>`).join(" ");
  const plainDoc=pre=>D.sents.map((x,i)=>`<span id="${pre}${i}">${esc(x)} </span>`).join("");
  const band=rev=>`<div class="mq${rev?" rev":""}">${[0,1].map(()=>["PDF","DOCX","TXT","Foto","PDF scan","Kontrak","Laporan","Jurnal","Invoice","Surat"].map(x=>`<span>${x}</span>`).join("")).join("")}</div>`;
- return`<section class="hero wrap"><div class="hero-bg" aria-hidden="true"><i></i><i></i></div><h1 aria-label="Pahami dokumen apa pun dalam hitungan detik"><span class="ln" aria-hidden="true" style="--i:0"><span>Pahami dokumen apa pun</span></span> <span class="ln" aria-hidden="true" style="--i:1"><span>dalam <span class="hl">hitungan detik</span></span></span></h1>
- <div class="hero-g"><div class="hero-t"><p class="lede">Unggah PDF, DOCX, TXT, atau foto: laporan, jurnal, kontrak, invoice, atau surat. Penjelas Dokumen merangkum, menyorot hal penting, dan menjawab dengan rujukan ke kalimat sumbernya.</p><div class="row"><button class="btn" data-act="go:auth:register">Mulai gratis</button><button class="btn ghost" data-act="demo">Coba dokumen contoh</button></div><p class="note hero-f">Coba pertanyaan di demo: jawabannya menunjuk kalimat asalnya di dokumen.</p></div>
- <div class="demo-w"><div class="demo" data-ui><div class="demo-bar"><b>perjanjian-sewa-contoh.txt</b><span>Prioritas tinjauan <i>${s.score}</i>/100</span><button type="button" class="dpause" id="dpause" aria-pressed="false">Jeda demo</button></div><div class="demo-body"><div class="paper demo-doc" id="ddoc" data-lenis-prevent>${plainDoc("hs")}</div><div class="demo-chat"><div class="demo-log" id="dlog" aria-live="off"><p class="note">Pilih pertanyaan di bawah.</p></div><div class="demo-qs">${DQ.map((q,k)=>`<button class="hit" data-act="hq:${k}">${esc(q)}</button>`).join("")}</div></div></div></div></div></div></section>
+ return`<section class="hero hx wrap"><div class="hx-glow" aria-hidden="true"></div>
+ <div class="o3d o3d-pen" aria-hidden="true"><div class="pen">${prism("cap",74,60,60)}${prism("body",190,60,60,'<span>PENJELAS</span>')}${prism("tip",30,36,36)}</div></div>
+ <div class="o3d o3d-stack" aria-hidden="true"><div class="stk">${[0,1,2,3].map(i=>`<div class="stk-s" style="--z:${i}">${i===3?`<b>${L("PERJANJIAN SEWA","LEASE AGREEMENT")}</b>${L('Pasal 1: Sewa Rp2.000.000 per bulan. <mark>Pasal 3: Denda 2% per hari</mark> dari nilai sewa. Pasal 4: Harga dapat <mark>dinaikkan sepihak</mark>.','Article 1: Rent Rp2,000,000 per month. <mark>Article 3: 2% penalty per day</mark> of the rent. Article 4: The price may be <mark>raised by one side</mark>.')}`:""}</div>`).join("")}</div></div>
+ <h1 aria-label="${L("Dokumen rumit, jadi jelas.","Complex documents, made clear.")}"><span class="ln" aria-hidden="true" style="--i:0"><span>${L("Dokumen rumit,","Complex documents,")}</span></span> <span class="ln" aria-hidden="true" style="--i:1"><span>${L("jadi","made")} <span class="hl">${L("jelas.","clear.")}</span></span></span></h1>
+ <div class="hero-t"><p class="lede">${L("Unggah kontrak, laporan, jurnal, invoice, atau foto surat. Penjelas Dokumen menandai bagian penting, memberi skor prioritas, dan menjawab sambil menunjuk kalimat sumbernya.","Upload a contract, report, journal, invoice, or a photo of a letter. Penjelas Dokumen marks what matters, scores the review priority, and answers while pointing to the source sentence.")}</p>
+ <div class="row hx-cta"><button class="btn hx-go" data-act="go:auth:register">${L("Mulai gratis","Start free")}<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="btn ghost" data-act="demo">${L("Coba dokumen contoh","Try a sample document")}</button></div>
+ <p class="hx-meta"><span>PDF · DOCX · TXT · ${L("Foto","Photos")}</span><span>${L("Gratis","Free")}</span><span>${L("Dokumen tersimpan per akun","Documents saved per account")}</span><span>${L("Bahasa Indonesia & English","Indonesian & English")}</span></p></div>
+ <div class="demo-w hx-stage">
+ <div class="hx-sheet hx-sheet-a" aria-hidden="true"><b>${L("laporan-penjualan-q3.docx","q3-sales-report.docx")}</b>${L('Penjualan kuartal ketiga <mark class="g">naik 12% dibanding kuartal 2</mark> namun masih di bawah target. Biaya distribusi meningkat karena perubahan rute pengiriman.','Third-quarter sales <mark class="g">rose 12% from Q2</mark> but are still below target. Distribution costs went up because of new shipping routes.')}</div>
+ <div class="hx-sheet hx-sheet-b" aria-hidden="true"><b>invoice-0921.pdf</b>${L('Total tagihan Rp8.750.000. <mark class="p">Jatuh tempo 14 hari</mark> setelah tanggal invoice. Keterlambatan dikenakan biaya administrasi.','Total due Rp8,750,000. <mark class="p">Payable within 14 days</mark> of the invoice date. Late payment carries an admin fee.')}</div>
+ <div class="demo" data-ui><div class="demo-bar"><svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true"><path d="M2 1h8l4 4v12H2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><b data-notr>${L("perjanjian-sewa-contoh.txt","sample-lease-agreement.txt")}</b><span>${L("Prioritas tinjauan","Review priority")} <i>${s.score}</i>/100</span><button type="button" class="dpause" id="dpause" aria-pressed="false">${L("Jeda demo","Pause demo")}</button></div><div class="demo-body"><div class="dd-w"><div class="paper demo-doc" id="ddoc" data-lenis-prevent>${plainDoc("hs")}</div><i class="scan-beam" aria-hidden="true"></i></div><div class="demo-chat"><div class="demo-log" id="dlog" aria-live="off"><p class="note">${L("Pilih pertanyaan di bawah.","Pick a question below.")}</p></div><div class="demo-qs">${L(DQ_ID,DQ_EN).map((q,k)=>`<button class="hit" data-act="hq:${k}">${esc(q)}</button>`).join("")}</div></div></div></div>
+ <div class="fc fc-score" aria-hidden="true"><p>${L("Prioritas tinjauan","Review priority")}</p><b><span data-n="${s.score}">${s.score}</span><small>/100</small></b><i><i style="width:${s.score}%"></i></i></div>
+ <div class="fc fc-risk" aria-hidden="true"><span class="fc-dot"></span><div><b>${L("Pasal 2 · Jaminan hangus","Article 2 · Deposit forfeited")}</b><small>${L("Jika berhenti sebelum masa sewa","If you leave before the lease ends")}</small></div></div>
+ <div class="fc fc-law" aria-hidden="true"><span class="fc-sec">§</span><div><b>${L("Rujukan resmi","Official references")}</b><small>peraturan.go.id</small></div></div>
+ <div class="fc fc-ok" aria-hidden="true">✓ ${L("Jawaban ada sumbernya","Every answer has a source")}</div>
+ </div></section>
  <div class="ribbons" aria-hidden="true"><div class="rb rb-a">${band(0)}</div><div class="rb rb-b">${band(1)}</div></div>
- <section class="types" id="jenis"><div class="types-head wrap"><h2 class="big-h">Dokumen apa pun.</h2><p>Sorotannya menyesuaikan jenis dokumennya. Ini beberapa contohnya.</p></div><div class="types-track">${SHEETS.map((x,i)=>`<article class="tcard" style="--c:${MK[i]}"><span class="tcard-k">${x[0]}</span><div class="tcard-doc"><b>${x[1]}</b><p>${x[2]} <span class="mk">${x[3]}</span> ${x[4]}</p></div></article>`).join("")}</div></section>
- <section class="chapter wrap" id="janji"><p class="statement">${words("Setiap jawaban punya sumber.")}</p><p class="note">Dokumen dan riwayat tiap pengguna juga disimpan terpisah per akun.</p></section>
- <section class="how wrap" id="how"><div class="how-head">${riseH("Cara kerja.")}<p>Tiga langkah, dari unggah sampai jawaban yang bisa kamu periksa sendiri.</p></div><div class="stack">
+ <section class="types" id="jenis"><div class="types-head wrap"><h2 class="big-h">Dokumen apa pun.</h2><p>Sorotannya menyesuaikan jenis dokumennya. Ini beberapa contohnya.</p></div><div class="types-track">${L(SHEETS_ID,SHEETS_EN).map((x,i)=>`<article class="tcard" style="--c:${MK[i]}"><span class="tcard-k">${x[0]}</span><div class="tcard-doc"><b>${x[1]}</b><p>${x[2]} <span class="mk">${x[3]}</span> ${x[4]}</p></div></article>`).join("")}</div></section>
+ <section class="chapter wrap" id="janji"><p class="statement">${words(L("Setiap jawaban punya sumber.","Every answer has a source."))}</p><p class="note">Dokumen dan riwayat tiap pengguna juga disimpan terpisah per akun.</p></section>
+ <section class="how wrap" id="how"><div class="how-head">${riseH(L("Cara kerja.","How it works."))}<p>Tiga langkah, dari unggah sampai jawaban yang bisa kamu periksa sendiri.</p></div><div class="stack">
  <article class="sc sc-1" style="--n:0"><div class="sc-t"><h3>Baca.</h3><p>Unggah PDF, DOCX, TXT, atau foto dokumen. Isinya dipecah menjadi kalimat yang bisa ditunjuk satu per satu.</p></div><div class="sc-v" data-ui><div class="paper">${plainDoc("sb")}</div></div></article>
  <article class="sc sc-2" style="--n:1"><div class="sc-t"><h3>Sorot.</h3><p>Angka, tenggat, dan klausul berisiko ditandai langsung di dokumen, seperti saat kamu memegang stabilo.</p></div><div class="sc-v" data-ui><div class="paper">${paperBody(D,"so")}</div></div></article>
  <article class="sc sc-3" style="--n:2"><div class="sc-t"><h3>Tanya.</h3><p>Setiap jawaban menunjuk kalimat asalnya, jadi kamu bisa memeriksanya sendiri.</p></div><div class="sc-v" data-ui><div class="paper">${paperBody(D,"ss",qa.i)}</div><div class="qa"><b>${esc(qd)}</b><span>${esc(qa.t.split("\n\n")[0])}</span><button class="src" data-act="scite:${qa.i}">${esc(pasal(D.sents[qa.i]))}</button></div></div></article></div></section>
- <section class="chapter wrap" id="coba"><div class="lab"><div class="lab-l">${riseH("Tester singkat")}<p class="rv" style="--i:1">Coba analisis contoh dokumen sebelum membuat akun. Teks di tester ini tidak disimpan.</p><div class="row rv" style="--i:2"><button class="btn" data-act="pg">Coba analisis</button><button class="btn ghost" data-act="pgs:1">Contoh kontrak</button><button class="btn ghost" data-act="pgs:2">Contoh laporan</button></div></div><div class="lab-r rv" style="--i:1" data-ui><textarea class="in" id="pgt" rows="6" aria-label="Teks tester dokumen" data-lenis-prevent></textarea><div id="pgr"></div></div></div></section>
- <section class="chapter wrap" id="fitur" style="padding-top:0"><div class="head">${riseH("Jujur soal sumber.")}</div><div class="duo">
+ <section class="chapter wrap ba" id="sebelum"><h2 class="ba-h rv-words">${L("Dari begini,","From this,").split(" ").map((w,i)=>`<span class="wd"><span style="--i:${i}">${w}</span></span>`).join(" ")} <span class="wd"><span style="--i:3" class="ba-mark">${L("jadi begini.","to this.")}</span></span></h2>
+ <div class="ba-g"><div class="ba-before rv" data-ui><p class="ba-k">${L("Sebelum · 14 halaman, bahasa hukum","Before · 14 pages of legal language")}</p><p class="ba-wall">${L("Pasal 7 ayat (2): Dalam hal PIHAK KEDUA lalai memenuhi kewajiban pembayaran sebagaimana dimaksud dalam Pasal 3 ayat (1) huruf b dalam jangka waktu yang telah ditentukan, maka PIHAK KEDUA dikenakan denda keterlambatan sebesar 2% (dua persen) per hari kalender dari nilai sewa bulanan yang terutang, terhitung sejak tanggal jatuh tempo sampai dengan tanggal pelunasan, tanpa mengurangi hak PIHAK PERTAMA untuk mengakhiri Perjanjian ini secara sepihak sebagaimana diatur dalam Pasal 11, dan uang jaminan sebagaimana dimaksud dalam Pasal 4 tidak dapat dikembalikan apabila PIHAK KEDUA mengakhiri Perjanjian sebelum berakhirnya Jangka Waktu Sewa, kecuali disepakati lain secara tertulis oleh Para Pihak. Pasal 8: PIHAK PERTAMA berhak melakukan penyesuaian harga sewa dengan pemberitahuan tertulis sekurang-kurangnya 7 (tujuh) hari sebelumnya…","Article 7(2): In the event that the SECOND PARTY fails to fulfil the payment obligation referred to in Article 3(1)(b) within the specified period, the SECOND PARTY shall be subject to a late penalty of 2% (two percent) per calendar day of the outstanding monthly rent, calculated from the due date until the date of settlement, without prejudice to the right of the FIRST PARTY to terminate this Agreement unilaterally as set out in Article 11, and the deposit referred to in Article 4 shall not be refunded if the SECOND PARTY terminates the Agreement before the end of the Lease Term, unless otherwise agreed in writing by the Parties. Article 8: The FIRST PARTY may adjust the rent with written notice of at least 7 (seven) days…")}</p></div>
+ <div class="ba-arrow" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+ <div class="ba-after rv" style="--i:1" data-ui><p class="ba-k">${L("Sesudah · dibaca dalam sekali lihat","After · read at a glance")}</p>
+ ${[["r",L("Telat bayar, denda 2% per hari","Pay late, 2% penalty per day"),L("Sekitar Rp40.000 per hari dari sewa Rp2 juta · Pasal 7","About Rp40,000 a day on Rp2 million rent · Article 7")],["r",L("Berhenti lebih awal, jaminan hangus","Leave early, lose the deposit"),L("Kecuali ada kesepakatan tertulis · Pasal 7","Unless agreed in writing · Article 7")],["a",L("Harga bisa naik, cukup kabar 7 hari","Rent can rise with 7 days notice"),L("Pertimbangkan minta batas kenaikan · Pasal 8","Consider asking for a cap · Article 8")]].map((x,i)=>`<div class="ba-i" style="--i:${i}"><span class="ba-d ${x[0]}"></span><div><b>${x[1]}</b><small>${x[2]}</small></div></div>`).join("")}
+ <div class="ba-score"><b>85</b><span><b>${L("Prioritas tinjauan tinggi.","High review priority.")}</b><br>${L("Baca ulang tiga klausul ini sebelum tanda tangan.","Re-read these three clauses before signing.")}</span></div></div></div></section>
+ <section class="chapter wrap" id="coba"><div class="lab"><div class="lab-l">${riseH(L("Tester singkat","Quick tester"))}<p class="rv" style="--i:1">Coba analisis contoh dokumen sebelum membuat akun. Teks di tester ini tidak disimpan.</p><div class="row rv" style="--i:2"><button class="btn" data-act="pg">Coba analisis</button><button class="btn ghost" data-act="pgs:1">Contoh kontrak</button><button class="btn ghost" data-act="pgs:2">Contoh laporan</button></div></div><div class="lab-r rv" style="--i:1" data-ui><textarea class="in" id="pgt" rows="6" aria-label="Teks tester dokumen" data-lenis-prevent></textarea><div id="pgr"></div></div></div></section>
+ <section class="chapter wrap" id="fitur" style="padding-top:0"><div class="head">${riseH(L("Jujur soal sumber.","Honest about sources."))}</div><div class="duo">
  <div class="duo-i"><div class="frag rv-open" data-ui><div class="m u rv" style="--i:8">${esc(qn)}</div><div class="m a rv" style="--i:16">${esc(no)}</div></div><h3 class="rv">Menolak mengarang</h3><p class="rv" style="--i:1">Jika tidak ada di dokumen, ia bilang tidak ada. Penjelasan umum diberi tanda terpisah.</p></div>
  <div class="duo-i"><div class="frag rv-open" id="kind" data-ui></div><h3 class="rv">Sorotannya menyesuaikan</h3><p class="rv" style="--i:1">Kontrak, laporan, jurnal, atau invoice punya hal penting yang berbeda. Ganti jenisnya dan lihat bedanya.</p></div></div></section>
- <section class="chapter wrap" id="arsitektur" style="padding-top:0"><div class="arch"><div class="arch-h">${riseH("Di balik layar.")}<p class="rv">Lima bagian yang bekerja saat kamu mengunggah dan bertanya.</p></div><div class="acc">${ARCHN.map((n,i)=>`<div class="acc-item ${i?"":"on"} rv-row" style="--i:${i}"><button class="acc-b" aria-expanded="${i?"false":"true"}" data-act="arch:${i}"><span>${n}</span><i aria-hidden="true"></i></button><div class="acc-p"><div><p>${ARCH[i]}</p></div></div></div>`).join("")}</div></div></section>
- <section class="chapter wrap faq" id="faq"><div class="faq-h">${riseH("Tanya jawab.")}</div><div class="faq-l">${FAQ.map(([q,x],i)=>`<details class="faq-i rv-row" style="--i:${i}"${i?"":" open"}><summary><span>${q}</span><i aria-hidden="true"></i></summary><div class="faq-a"><p>${x}</p></div></details>`).join("")}</div></section>
+ <section class="chapter wrap" id="arsitektur" style="padding-top:0"><div class="arch"><div class="arch-h">${riseH(L("Di balik layar.","Behind the scenes."))}<p class="rv">Lima bagian yang bekerja saat kamu mengunggah dan bertanya.</p></div><div class="acc">${ARCHN.map((n,i)=>`<div class="acc-item ${i?"":"on"} rv-row" style="--i:${i}"><button class="acc-b" aria-expanded="${i?"false":"true"}" data-act="arch:${i}"><span>${n}</span><i aria-hidden="true"></i></button><div class="acc-p"><div><p>${ARCH[i]}</p></div></div></div>`).join("")}</div></div></section>
+ <section class="chapter wrap faq" id="faq"><div class="faq-h">${riseH(L("Tanya jawab.","FAQ."))}</div><div class="faq-l">${FAQ.map(([q,x],i)=>`<details class="faq-i rv-row" style="--i:${i}"${i?"":" open"}><summary><span>${q}</span><i aria-hidden="true"></i></summary><div class="faq-a"><p>${x}</p></div></details>`).join("")}</div></section>
  <section class="fin"><div class="fin-fill"><div class="fin-c wrap"><h2>Siap memulai?</h2><p>Jadikan dokumen rumit lebih mudah dipahami.</p><div><button class="btn" data-act="go:auth:register">Buka ruang kerja</button></div></div><p class="wordmark" aria-hidden="true">${[..."Penjelas Dokumen"].map(c=>`<i>${c}</i>`).join("")}</p></div></section>`}
+function setLang(l){LANG=l;try{localStorage.setItem("pd_lang",l)}catch(e){}document.documentElement.lang=l;langData();
+ const lb=$(".lang-b");if(lb)lb.setAttribute("aria-label",l==="en"?"Switch language to Bahasa Indonesia":"Ganti bahasa ke English");
+ /* Ringkasan lokal dibuat ulang dalam bahasa baru; analisis AI diminta lagi (server menyimpan versi tiap bahasa). */
+ S.docs.forEach(d=>{const keep=d.ai;d.sum=summarize(d.sents);d.ai=false;d.aiTried=false;d.aiError="";if(keep)d.aiConsent=3});
+ morph(()=>{S.enter=true;render();trDom(document.documentElement)});toast(l==="en"?"Language: English":"Bahasa: Indonesia")}
 function morph(fn){if(document.startViewTransition&&!reduce&&!document.hidden){const v=document.startViewTransition(fn);v.ready.catch(()=>{});v.finished.catch(()=>{})}else fn()}
 function vt(fn){S.enter=true;morph(fn)}
 function wipe(fn){S.enter=true;const w=$("#wipe");if(reduce||document.hidden||!w||!w.animate)return fn();let done=false;const ease="cubic-bezier(.76,0,.24,1)",go=()=>{if(done)return;done=true;fn();w.animate([{transformOrigin:"right",transform:"scaleX(1)"},{transformOrigin:"right",transform:"scaleX(0)"}],{duration:460,easing:ease,fill:"forwards"})};w.animate([{transformOrigin:"left",transform:"scaleX(0)"},{transformOrigin:"left",transform:"scaleX(1)"}],{duration:320,easing:ease,fill:"forwards"}).finished.then(go,go);setTimeout(go,520)}
@@ -998,7 +1387,7 @@ function killMotion(){clearInterval(demoT);demoTimers.forEach(clearTimeout);demo
 function heroDemo(){const log=$("#dlog"),doc=$("#ddoc");if(!log||!doc)return;const D=makeDoc(SAMPLE),btns=[...document.querySelectorAll(".demo-qs .hit")],box=doc.closest(".demo");let k=0,user=false,paused=false;
  const later=(f,ms)=>{demoTimers.push(setTimeout(()=>{if(document.contains(log))f()},reduce?0:ms))};
  const pb=$("#dpause");if(pb)pb.onclick=()=>{user=!user;pb.setAttribute("aria-pressed",user);pb.textContent=user?"Putar demo":"Jeda demo"};
- heroPlay=(n,byUser)=>{if(byUser){user=true;log.setAttribute("aria-live","polite");if(pb){pb.setAttribute("aria-pressed","true");pb.textContent="Putar demo"}}demoTimers.forEach(clearTimeout);demoTimers=[];k=n;const q=DQ[n],r=answer(D,q),txt=r.t.split("\n\n")[0];
+ heroPlay=(n,byUser)=>{if(byUser){user=true;log.setAttribute("aria-live","polite");if(pb){pb.setAttribute("aria-pressed","true");pb.textContent="Putar demo"}}demoTimers.forEach(clearTimeout);demoTimers=[];k=n;const q=L(DQ_ID,DQ_EN)[n],r=answer(D,q),txt=r.t.split("\n\n")[0];
   btns.forEach((b,i)=>b.classList.toggle("on",i===n));
   doc.classList.remove("focus");doc.querySelectorAll("span").forEach(x=>x.classList.remove("mk","on","lit"));
   log.innerHTML=`<div class="m u fresh">${esc(q)}</div><div class="m a typing" role="status" aria-label="AI sedang menjawab"><i></i><i></i><i></i></div>`;
@@ -1008,13 +1397,19 @@ function heroDemo(){const log=$("#dlog"),doc=$("#ddoc");if(!log||!doc)return;con
    const step=()=>{c+=2;tw.textContent=txt.slice(0,c)+"▍";if(c<txt.length)later(step,18);else done()};step()},800)};
  box.addEventListener("pointerenter",()=>{paused=true});box.addEventListener("pointerleave",()=>{paused=false});
  later(()=>heroPlay(0),reduce?0:1400);
- demoT=setInterval(()=>{if(user||paused||document.hidden||scrollY>innerHeight)return;heroPlay((k+1)%DQ.length)},7500)}
+ demoT=setInterval(()=>{if(user||paused||document.hidden||scrollY>innerHeight)return;heroPlay((k+1)%DQ_ID.length)},7500)}
 function initMotion(){heroDemo();if(reduce||!window.gsap||!window.ScrollTrigger)return;const phone=matchMedia("(max-width:767px)").matches,fine=matchMedia("(pointer:fine)").matches;
  mctx=gsap.context(()=>{
   // Pembuka: judul terangkat pelan, jendela demo sedikit mengecil
   gsap.timeline({defaults:{ease:"none"},scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}}).to(".hero h1",{yPercent:-16},0).to(".demo",{scale:.95,y:-30},0);
   if(fine){const d=$(".demo");gsap.set(d,{transformPerspective:1600});const rx=gsap.quickTo(d,"rotationX",{duration:.8,ease:"power3"}),ry=gsap.quickTo(d,"rotationY",{duration:.8,ease:"power3"});d.addEventListener("pointermove",e=>{const r=d.getBoundingClientRect();ry(((e.clientX-r.left)/r.width-.5)*5);rx(-((e.clientY-r.top)/r.height-.5)*4)});d.addEventListener("pointerleave",()=>{rx(0);ry(0)})}
 
+  // Kartu melayang dan objek 3D bergerak dengan kecepatan berbeda (parallax)
+  gsap.utils.toArray(".fc,.o3d").forEach((e,i)=>gsap.to(e,{y:-(40+(i%3)*45),ease:"none",scrollTrigger:{trigger:".hx",start:"top top",end:"bottom top",scrub:true}}));
+  gsap.to(".hx-sheet-a",{y:-60,rotation:-16,ease:"none",scrollTrigger:{trigger:".hx",start:"top top",end:"bottom top",scrub:true}});
+  gsap.to(".hx-sheet-b",{y:-90,rotation:14,ease:"none",scrollTrigger:{trigger:".hx",start:"top top",end:"bottom top",scrub:true}});
+  // Pita jenis dokumen makin cepat saat digulir
+  const mqs=gsap.utils.toArray(".mq");ScrollTrigger.create({onUpdate:self=>{const v=Math.min(4,1+Math.abs(self.getVelocity())/700);mqs.forEach(m=>m.getAnimations&&m.getAnimations().forEach(a=>{a.playbackRate=v}))}});
   // Pita bersilang ikut terdorong saat menggulir
   gsap.fromTo(".rb-a",{x:80},{x:-80,ease:"none",scrollTrigger:{trigger:".ribbons",start:"top bottom",end:"bottom top",scrub:true}});
   gsap.fromTo(".rb-b",{x:-80},{x:80,ease:"none",scrollTrigger:{trigger:".ribbons",start:"top bottom",end:"bottom top",scrub:true}});
@@ -1050,6 +1445,7 @@ document.addEventListener("pointermove",e=>{if(reduce||e.pointerType==="touch")r
 let magBtn=null,lastY=0,ticking=false;
 function onScroll(){ticking=false;const y=window.scrollY,h=$("header"),pr=$("#prog");
  if(h)h.classList.toggle("hide",S.view==="home"&&!reduce&&y>240&&y>lastY&&!$("#links").classList.contains("open"));lastY=y;
+ if(h){const hx=$(".hx");h.classList.toggle("on-dark",!!hx&&S.view==="home"&&y<hx.offsetHeight-70)}
  if(pr){const m=document.documentElement.scrollHeight-innerHeight;pr.style.transform=`scaleX(${S.view==="home"&&m>0?y/m:0})`}
  if(innerHeight+y>=document.documentElement.scrollHeight-4)document.querySelectorAll(".rv:not(.is-in),.rv-line:not(.is-in),.rv-open:not(.is-in),.rv-row:not(.is-in),.rv-words:not(.is-in)").forEach(e=>e.classList.add("is-in"))}
 addEventListener("scroll",()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
@@ -1083,13 +1479,14 @@ let searchT=null,searchSeq=0;
 function paintDocList(){const l=$("#doclist");if(l)l.innerHTML=docListHTML()}
 function searchDocs(){clearTimeout(searchT);const q=S.q.trim();if(!q){S.hits=null;paintDocList();return}
  searchT=setTimeout(async()=>{const seq=++searchSeq;try{const r=await fetch("/api/documents/search?q="+encodeURIComponent(q)),d=await readJSON(r);if(!r.ok)throw Error(d.error||"Pencarian gagal");if(seq!==searchSeq)return;S.hits=d.results;paintDocList()}catch(e){if(seq===searchSeq){const l=$("#doclist");if(l)l.innerHTML=`<p class="err">${esc(e.message==="Failed to fetch"?"Server tidak terhubung.":e.message)}</p>`}}},250)}
-const AUTH_SIDE={login:'Lanjutkan <span class="mk">dokumenmu</span>.',register:'Mulai dari <span class="mk">satu dokumen</span>.',verify:'Satu langkah <span class="mk">lagi</span>.',forgot:'Kembali ke <span class="mk">dokumenmu</span>.',"forgot-otp":'Kembali ke <span class="mk">dokumenmu</span>.',reset:'Buat kata sandi <span class="mk">baru</span>.'};
+const AUTH_SIDE_ID={login:'Lanjutkan <span class="mk">dokumenmu</span>.',register:'Mulai dari <span class="mk">satu dokumen</span>.',verify:'Satu langkah <span class="mk">lagi</span>.',forgot:'Kembali ke <span class="mk">dokumenmu</span>.',"forgot-otp":'Kembali ke <span class="mk">dokumenmu</span>.',reset:'Buat kata sandi <span class="mk">baru</span>.'};
+const AUTH_SIDE_EN={login:'Continue with <span class="mk">your documents</span>.',register:'Start with <span class="mk">one document</span>.',verify:'One more <span class="mk">step</span>.',forgot:'Back to <span class="mk">your documents</span>.',"forgot-otp":'Back to <span class="mk">your documents</span>.',reset:'Create a <span class="mk">new</span> password.'};
 function authHTML(){const m=S.mode,em=esc(S.authEmail||""),msg=S.authMsg?`<p class="info" role="status">${esc(S.authMsg)}</p>`:"",back=(act,t)=>`<button type="button" class="btn ghost" data-act="${act}">${t}</button>`;let f;
  if(m==="verify"||m==="forgot-otp"){const v=m==="verify";f=`<h1>${v?"Verifikasi email":"Masukkan kode OTP"}</h1><p class="note">Masukkan 6 digit kode OTP yang dikirim ke <b>${em}</b>. Kode berlaku 10 menit dan hanya bisa dipakai sekali.</p>${msg}<form id="f" novalidate><label for="otp">Kode OTP</label><input class="in otp" id="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6"><p class="err" id="err" role="alert"></p><p style="margin-bottom:12px"><button type="button" class="textlink" id="resend" data-act="otp-resend">Kirim ulang kode</button></p><div class="row" style="justify-content:space-between">${back(v?"mode:login":"mode:forgot",v?"Kembali":"Ganti email")}<button class="btn" type="submit">${v?"Verifikasi":"Lanjutkan"}</button></div></form>`}
  else if(m==="forgot"){f=`<h1>Lupa kata sandi</h1><p class="note">Masukkan email akunmu. Jika terdaftar, kami kirim kode OTP untuk membuat kata sandi baru.</p>${msg}<form id="f" novalidate><label for="em">Alamat email</label><input class="in" id="em" type="email" autocomplete="email" value="${em}"><p class="err" id="err" role="alert"></p><div class="row" style="justify-content:space-between">${back("mode:login","Kembali")}<button class="btn" type="submit">Kirim kode OTP</button></div></form>`}
  else if(m==="reset"){f=`<h1>Kata sandi baru</h1><p class="note">Buat kata sandi baru untuk <b>${em}</b>, lalu masuk menggunakan kata sandi tersebut.</p><form id="f" novalidate><input type="email" autocomplete="username" value="${em}" hidden><label for="pw">Kata sandi baru</label><input class="in" id="pw" type="password" autocomplete="new-password"><label for="pw2">Konfirmasi kata sandi baru</label><input class="in" id="pw2" type="password" autocomplete="new-password"><p class="note" style="margin-top:8px">Minimal 8 karakter.</p><p class="err" id="err" role="alert"></p><div class="row" style="justify-content:space-between">${back("mode:login","Batal")}<button class="btn" type="submit">Simpan kata sandi</button></div></form>`}
  else{const reg=m==="register";f=`<div class="tabs">${tabBtn("mode:login","Masuk",!reg)}${tabBtn("mode:register","Daftar",reg)}</div>${msg}<form id="f" novalidate><label for="em">Alamat email</label><input class="in" id="em" type="email" autocomplete="email" value="${em}"><label for="pw">Kata sandi</label><div class="pw"><input class="in" id="pw" type="password" autocomplete="${reg?"new":"current"}-password"><button type="button" class="btn ghost sm" data-act="showpw">Lihat</button></div>${reg?'<p class="note" style="margin-top:8px">Minimal 8 karakter. Kode OTP akan dikirim ke email ini untuk mengaktifkan akun.</p>':'<p style="margin-top:8px"><button type="button" class="textlink" data-act="mode:forgot">Lupa kata sandi?</button></p>'}<p class="err" id="err" role="alert"></p><div class="row" style="justify-content:space-between">${back("go:home","Kembali")}<button class="btn" type="submit">${reg?"Daftar":"Masuk"}</button></div></form>`}
- return`<div class="auth-g"><div class="auth-f"><div class="auth">${f}</div></div><div class="auth-a" aria-hidden="true"><p>${AUTH_SIDE[m]||AUTH_SIDE.login}</p></div></div>`}
+ return`<div class="auth-g"><div class="auth-f"><div class="auth">${f}</div></div><div class="auth-a" aria-hidden="true"><p>${L(AUTH_SIDE_ID,AUTH_SIDE_EN)[m]||L(AUTH_SIDE_ID,AUTH_SIDE_EN).login}</p></div></div>`}
 let otpTimer=null;
 function paintResend(){const b=$("#resend"),left=Math.ceil((S.otpUntil-Date.now())/1000);if(!b){clearInterval(otpTimer);otpTimer=null;return}if(left>0){b.disabled=true;b.textContent=`Kirim ulang kode (${left>90?Math.ceil(left/60)+" menit":left+" detik"})`}else{b.disabled=false;b.textContent="Kirim ulang kode";clearInterval(otpTimer);otpTimer=null}}
 function startResendTimer(){clearInterval(otpTimer);otpTimer=null;paintResend();if(S.otpUntil>Date.now())otpTimer=setInterval(paintResend,1000)}
@@ -1160,7 +1557,7 @@ function render0(){nav();document.body.classList.toggle("auth-page",S.view==="au
  let mk=0;const isK=s.kind==="kontrak",asked=ms.filter(m=>m.r==="u").length,skel='<div class="skel" aria-hidden="true"><i></i><i></i><i></i><i></i></div>';
  a.innerHTML=`<div class="dhead rise"><button class="back" data-act="go:ws" aria-label="Kembali ke ruang kerja"><span aria-hidden="true">←</span> Ruang kerja</button><h1 class="page-t" style="view-transition-name:doc-title">${esc(d.name)}</h1><div class="dmeta"><span class="pill">${d.sents.length} kalimat</span><span class="pill">${s.hi.length} bagian disorot</span>${asked?`<span class="pill">${asked} pertanyaan</span>`:""}${d.ai?'<span class="pill y">Dianalisis AI</span>':""}<span class="dsp"></span><button class="btn ghost sm" data-act="ren:${d.id}">Ubah nama</button><button class="btn ghost sm" data-act="pdf:${d.id}">Unduh PDF analisis</button><button class="btn danger sm" data-act="del:${d.id}">Hapus dokumen</button></div>${d.skipped?`<p class="note">Hanya ${MAX_OCR} halaman pertama yang dibaca; ${d.skipped} halaman lainnya tidak ikut diproses.</p>`:""}</div>
  <div class="dgrid"><section class="dcol-doc" aria-label="Isi dokumen"><div class="docbar"><b>Isi dokumen</b><span><i class="key"></i>Perlu ditinjau</span></div><div class="paper docv" id="docv" data-lenis-prevent tabindex="0">${d.sents.map((x,i)=>`<span id="s${i}" class="${s.hi.includes(i)?"mk":""}"${s.hi.includes(i)?` style="--k:${mk++}"`:""}>${esc(x)} </span>`).join("")}</div></section>
- <section class="dcol-an" aria-label="Hasil analisis"><div class="verdict${isK&&s.score>=67?" hot":""}${d.aiLoading?" busy":""}">${isK?`<div class="vscore"><b data-n="${s.score}">${s.score}</b><span>/100</span></div><div class="vt"><p class="vk">Prioritas tinjauan: ${lv}</p><div class="gauge ${s.score>=67?"high":""}"><i style="width:${s.score}%"></i></div></div>`:`<div class="vt"><p class="vk">${esc(s.lbl)}: ${nRisk(s)}</p></div>`}<h2 class="vh">Hasil analisis</h2>${d.aiLoading?`<p class="vs">AI sedang membaca dokumen…</p>${skel}`:`<p class="vs">${esc(s.ring)}</p>`}<div class="vstat">${d.aiError?`<span>AI belum tersedia: ${esc(d.aiError)}</span><button class="btn sm" data-act="ai-retry:${d.id}">Coba lagi</button>`:d.ai?`<span>Dibuat AI dari isi dokumen.</span><button class="btn ghost sm" data-act="ai-refresh:${d.id}">Analisis ulang</button>`:d.aiLoading?"":`<span>Ringkasan dasar sementara. Konfirmasi dulu sebelum teks dokumen dikirim ke AI.</span>`}</div>${d.text.length>32000?'<p class="note">Dokumen ini panjang: analisis AI memakai sekitar 32 ribu karakter pertama. Untuk bagian lain, tanyakan langsung lewat chat.</p>':""}</div>
+ <section class="dcol-an" aria-label="Hasil analisis"><div class="verdict${isK&&s.score>=67?" hot":""}${d.aiLoading?" busy":""}">${isK?`<div class="vscore" style="--sc:${s.score}"><b data-n="${s.score}">${s.score}</b><span>/100</span></div><div class="vt"><p class="vk">Prioritas tinjauan: ${lv}</p><div class="gauge ${s.score>=67?"high":""}"><i style="width:${s.score}%"></i></div></div>`:`<div class="vt"><p class="vk">${esc(s.lbl)}: ${nRisk(s)}</p></div>`}<h2 class="vh">Hasil analisis</h2>${d.aiLoading?`<p class="vs">AI sedang membaca dokumen…</p>${skel}`:`<p class="vs">${esc(s.ring)}</p>`}<div class="vstat">${d.aiError?`<span>AI belum tersedia: ${esc(d.aiError)}</span><button class="btn sm" data-act="ai-retry:${d.id}">Coba lagi</button>`:d.ai?`<span>Dibuat AI dari isi dokumen.</span><button class="btn ghost sm" data-act="ai-refresh:${d.id}">Analisis ulang</button>`:d.aiLoading?"":`<span>Ringkasan dasar sementara. Konfirmasi dulu sebelum teks dokumen dikirim ke AI.</span>`}</div>${d.text.length>32000?'<p class="note">Dokumen ini panjang: analisis AI memakai sekitar 32 ribu karakter pertama. Untuk bagian lain, tanyakan langsung lewat chat.</p>':""}</div>
  <div class="ablock rise" style="--i:1"><h3>Poin penting</h3><ul class="pts">${s.poin.map((x,k)=>`<li style="--i:${k}">${esc(x)}</li>`).join("")||"<li>Tidak ditemukan</li>"}</ul></div>
  <div class="ablock rise" style="--i:2"><h3>${esc(s.lbl)}</h3><p class="note">Pilih untuk melihat kalimatnya di dokumen.</p>${s.risk.map((x,k)=>`<button class="risk" style="--i:${k}" data-act="cite:${s.hi[k]}"><span class="rp">${esc(pasal(d.sents[s.hi[k]]||""))}</span><span class="rt">${esc(x)}</span></button>`).join("")||"<p>Tidak ditemukan</p>"}</div>
  ${isK?`<div class="ablock rise" style="--i:3"><h3>Rujukan hukum resmi</h3>${s.legal_search&&s.legal_search.text?`<p class="note">Penjelasan AI di bawah disusun dari sumber resmi yang tercantum. Isi tiap pasal belum dicek otomatis, jadi buka sumbernya sebelum mengandalkannya.</p><div class="legal-result">${esc(s.legal_search.text)}</div>${s.legal_search.sources&&s.legal_search.sources.length?`<ul class="legal-sources">${s.legal_search.sources.map((x,i)=>`<li><a class="textlink" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">[${i+1}] ${esc(x.title)}</a>${x.domain&&x.domain!==x.title?` <span class="note">(${esc(x.domain)})</span>`:""}</li>`).join("")}</ul><p class="note">Hanya tautan dari situs resmi pemerintah atau lembaga peradilan yang ditampilkan. Baca sumbernya untuk memastikan peraturan masih berlaku.</p>`:""}${s.legal_search.suggestions_html?`<iframe title="Saran Google Search" class="google-suggestions" sandbox="allow-scripts allow-popups" srcdoc="${esc(s.legal_search.suggestions_html)}"></iframe>`:""}`:`<p class="note">${esc(s.legal_search_error||(d.ai?"Rujukan hukum resmi belum tersedia. AI tidak menebak nomor pasal atau judul peraturan.":"Rujukan hukum resmi dicari setelah analisis AI disetujui."))}</p>`}</div>`:""}
@@ -1168,8 +1565,8 @@ function render0(){nav();document.body.classList.toggle("auth-page",S.view==="au
  <p class="note disc">${d.ai?"Ini penapisan awal AI, bukan kesimpulan hukum. Klausul yang ditandai adalah hal yang mungkin perlu ditinjau, bukan pasti bermasalah. Periksa kutipan dan sumber resmi; untuk keputusan penting, konsultasikan dengan ahlinya.":DISC}</p></section></div>
  <aside class="dock${S.dock?" open":""}" id="dock" aria-label="Tanya tentang dokumen ini"><button class="dock-t" data-act="dock" aria-expanded="${!!S.dock}" aria-controls="dock-p"><span class="dock-i" aria-hidden="true"></span><span class="dock-l">Tanya dokumen</span>${ms.length?`<span class="dock-n">${asked}</span>`:""}</button>
  <div class="dock-p" id="dock-p"><div class="dock-h"><h2>Tanya dokumen ini</h2><button class="dock-x" data-act="dock" aria-label="Tutup chat">×</button></div><div class="chat" id="chat" data-lenis-prevent aria-live="polite">${msgs(ms,d)||'<p class="note">Tanyakan isi dokumen atau ngobrol langsung dengan AI. Jawaban dari dokumen disertai kutipan sumbernya; penjelasan umum diberi tanda terpisah.</p>'}${d.asking?'<div class="m a typing" aria-label="AI sedang menyiapkan jawaban"><i></i><i></i><i></i></div>':""}</div>
- <div class="chips">${(s.kind==="umum"?["Apa kesimpulannya?","Jelaskan isi dokumen ini"]:["Berapa dendanya?","Kapan harus bayar?","Apa risiko berhenti?"]).map(q=>`<button class="chip" data-act="ask:${q}">${q}</button>`).join("")}</div>
- <form class="send" id="qf"><input class="in" id="q" placeholder="Contoh: berapa denda keterlambatan?" autocomplete="off" aria-label="Pertanyaan"><button class="btn" type="submit"${d.asking?" disabled":""}>Kirim</button></form></div></aside>`;
+ <div class="chips">${suggestQs(d).map(q=>`<button class="chip" data-act="ask:${esc(q)}">${esc(q)}</button>`).join("")}</div>
+ <form class="send" id="qf"><input class="in" id="q" autocomplete="off" enterkeyhint="send" aria-label="Pertanyaan tentang dokumen ini"><button class="btn" type="submit"${d.asking?" disabled":""}>Kirim</button></form></div></aside>`;
  $("#qf").onsubmit=e=>{e.preventDefault();const q=$("#q").value;if(q.trim()&&!d.asking)ask(q)};const c=$("#chat");c.scrollTop=c.scrollHeight;$("#docv").scrollTop=keepTop;const nm=ms.find(m=>m.nw);if(nm)typeOut(nm);if(S.dock&&S.dockFocus){S.dockFocus=false;$("#q").focus()}if(!d.aiTried&&!d.aiLoading)analyzeDocWithAI(d)}}
 function act(str,b){const p=str.split(":"),a=p[0],arg=p.slice(1).join(":");
  if(a==="go"){if(p[1]==="admin"&&(!S.user||!S.isOwner)){toast("Dasbor ini khusus pemilik");return}wipe(()=>{if((p[1]==="ws"||p[1]==="password"||p[1]==="akun")&&!S.user){S.view="auth";S.mode="login"}else S.view=p[1];if(p[1]==="auth"&&p[2]){S.mode=p[2];S.authMsg=""}if(p[1]==="ws"&&p[2])S.tab=p[2];render();toTop()})}
@@ -1182,13 +1579,14 @@ function act(str,b){const p=str.split(":"),a=p[0],arg=p.slice(1).join(":");
  else if(a==="scite")flash($("#ss"+arg));
  else if(a==="kind")setKind(+arg);
  else if(a==="arch"){document.querySelectorAll(".acc-item").forEach((e,i)=>{const on=i===+arg;e.classList.toggle("on",on);e.querySelector(".acc-b").setAttribute("aria-expanded",on)})}
+ else if(a==="lang")setLang(LANG==="en"?"id":"en");
  else if(a==="theme"){const cur=document.documentElement.dataset.theme,dark=cur?cur==="dark":matchMedia("(prefers-color-scheme: dark)").matches;S.theme=dark?"light":"dark";morph(()=>{applyTheme();save()})}
  else if(a==="scroll"){if(S.view!=="home"){S.view="home";S.enter=true;render()}glide($("#"+arg))}
  else if(a==="showpw"){const x=$("#pw");x.type=x.type==="password"?"text":"password";if(b)b.textContent=x.type==="password"?"Lihat":"Sembunyi"}
  else if(a==="logout"){fetch("/api/logout",{method:"POST",headers:{"X-CSRF-Token":csrfToken}}).then(r=>r.json()).then(d=>{csrfToken=d.csrf||""}).catch(()=>{csrfToken=""}).finally(()=>{S.user=null;S.docs=[];S.log=[];S.cur=null;S.q="";S.hits=null;S.queue=[];wipe(()=>{S.view="home";render();toTop()});toast("Kamu sudah keluar")})}
  else if(a==="demo"){if(S.view!=="home"){S.view="home";S.enter=true;render()}glide($("#coba"))}
- else if(a==="sample"){if(!S.user){toast("Masuk dulu untuk menyimpan dokumen contoh");S.view="auth";S.mode="login";render()}else addDoc("perjanjian-sewa-contoh.txt",SAMPLE)}
- else if(a==="sample2"){if(!S.user){toast("Masuk dulu untuk menyimpan dokumen contoh");S.view="auth";S.mode="login";render()}else addDoc("laporan-penjualan-contoh.txt",SAMPLE2)}
+ else if(a==="sample"){if(!S.user){toast("Masuk dulu untuk menyimpan dokumen contoh");S.view="auth";S.mode="login";render()}else addDoc(L("perjanjian-sewa-contoh.txt","sample-lease-agreement.txt"),SAMPLE)}
+ else if(a==="sample2"){if(!S.user){toast("Masuk dulu untuk menyimpan dokumen contoh");S.view="auth";S.mode="login";render()}else addDoc(L("laporan-penjualan-contoh.txt","sample-sales-report.txt"),SAMPLE2)}
  else if(a==="tab"){const order=["docs","log"],de=document.documentElement;de.dataset.dir=order.indexOf(arg)>=order.indexOf(S.tab)?"next":"prev";setTimeout(()=>{delete de.dataset.dir},700);vt(()=>{S.tab=arg;S.view="ws";render()})}
  else if(a==="pick"){S.pick="web";$("#file").click()}
  else if(a==="otp-resend"){const v=S.mode==="verify",btn=$("#resend");if(btn)btn.disabled=true;authErr("");post(v?"/api/verify-email/resend":"/api/password/forgot",{email:S.authEmail}).then(async r=>{const d=await readJSON(r);S.otpUntil=Date.now()+Math.min(d.retry_after||60,3600)*1000;if(r.ok)setAuth(S.mode,v?"Kode OTP baru sudah dikirim. Kode sebelumnya tidak berlaku lagi.":d.message);else{authErr(d.error||"Kode tidak dapat dikirim.");startResendTimer()}}).catch(()=>{authErr("Server tidak terhubung.");S.otpUntil=0;paintResend()})}
@@ -1225,5 +1623,6 @@ document.addEventListener("pointerdown",e=>{if(reduce)return;const b=e.target.cl
 // Garis bawah bilah atas setelah mulai menggulir
 addEventListener("scroll",()=>{const h=$("header");if(h)h.classList.toggle("scrolled",scrollY>8)},{passive:true});
 async function initialize(){if(new URLSearchParams(location.search).has("verified"))history.replaceState(null,"",location.pathname);try{const r=await fetch("/api/me");const d=await r.json();csrfToken=d.csrf||"";if(d.authenticated)restoreWorkspace(d.user.email,d.user.role);else{S.user=null;S.isOwner=false;S.view="home";S.docs=[];S.log=[];if(bootHash){const h=bootHash;bootHash="";applyRoute(h)}}}catch(e){bootHash="";S.user=null;S.isOwner=false;S.view="home";S.docs=[];S.log=[]}applyTheme();S.enter=true;render();refreshAIStatus()}
+(()=>{const lb=document.querySelector(".lang-b");if(lb&&LANG==="en")lb.setAttribute("aria-label","Switch language to Bahasa Indonesia");trDom(document.documentElement)})();
 initialize();
 </script></body></html>
